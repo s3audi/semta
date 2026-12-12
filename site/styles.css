@@ -149,3 +149,19 @@ footer a { text-underline-offset: .2em; }
 .admin-section > summary { padding: .55rem .75rem; font-weight: 700; cursor: pointer; }
 .admin-section > fieldset { border: 0; margin: 0; padding-top: 0; }
 .footer-inner > p, .footer-inner > a, .contact address { overflow-wrap: anywhere; }
+
+.admin-section > summary { display: flex; align-items: center; gap: .7rem; list-style: none; }
+.admin-section > summary::-webkit-details-marker { display: none; }
+.admin-section > summary::after { content: ""; width: .48rem; height: .48rem; margin-left: auto; margin-right: .2rem; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg); }
+.admin-section[open] > summary::after { transform: rotate(45deg); }
+.admin input[type="checkbox"] { display: inline-block; width: auto; margin: 0 .3rem 0 0; accent-color: var(--accent-text); }
+.admin .admin-toggle { padding-block: .35rem; font-weight: 650; }
+.admin-thumbnail { flex: none; width: 4.45rem; height: 3.05rem; display: flex; flex-direction: column; padding: .12rem; gap: 1px; border-radius: .23rem; border: 1px solid #9caebd; background: #fff; overflow: hidden; }
+.admin-thumbnail-band { position: relative; flex: 1; min-height: 3px; border-radius: 1px; background: #d6dce2; }
+.thumbnail-header, .thumbnail-footer, .thumbnail-contact { background: var(--navy); }
+.thumbnail-hero, .thumbnail-reference-hero { flex: 2.5; background: var(--navy) url(/istanbul-finans-merkezi.webp) center 42% / cover; }
+.thumbnail-expertise { background: repeating-linear-gradient(90deg, #e0e6ec 0 31%, white 31% 34%); }
+.thumbnail-about { background: #c5d1dc; }
+.thumbnail-references { flex: 3; background: linear-gradient(90deg, #7992a7 48%, white 48% 52%, #d6dce2 52%); }
+.thumbnail-active { z-index: 1; outline: 2px solid var(--orange); outline-offset: -1px; }
+.footer-inner > span { overflow-wrap: anywhere; }

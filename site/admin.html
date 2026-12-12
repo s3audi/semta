@@ -4,19 +4,23 @@
     <button type="button" class="admin-secondary" id="admin-close" aria-label="Yönetimi kapat">Kapat</button>
   </header>
   <form id="admin-form">
-    <fieldset>
-      <legend>Site logosu</legend>
-      <div id="logo-preview" class="logo-preview"></div>
-      <label for="logo-file">Logo dosyası</label>
-      <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg">
-      <button type="button" class="admin-secondary" id="logo-reset">Varsayılan logoya dön</button>
-    </fieldset>
+    <details class="admin-section">
+      <summary>{{LOGO_THUMBNAIL}}<span>Site logosu</span></summary>
+      <fieldset aria-label="Site logosu">
+        <div id="logo-preview" class="logo-preview"></div>
+        <label for="logo-file">Logo dosyası</label>
+        <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg">
+        <button type="button" class="admin-secondary" id="logo-reset">Varsayılan logoya dön</button>
+      </fieldset>
+    </details>
     {{SECTION_FIELDS}}
-    <fieldset>
-      <legend>Referanslar</legend>
-      <div id="reference-editor" class="reference-editor"></div>
-      <button type="button" class="admin-secondary" id="reference-add">Referans ekle</button>
-    </fieldset>
+    <details class="admin-section">
+      <summary>{{REFERENCES_THUMBNAIL}}<span>Referanslar</span></summary>
+      <fieldset aria-label="Referanslar">
+        <div id="reference-editor" class="reference-editor"></div>
+        <button type="button" class="admin-secondary" id="reference-add">Referans ekle</button>
+      </fieldset>
+    </details>
     <div class="admin-actions">
       <button type="button" class="admin-secondary" id="json-import">JSON içe aktar</button>
       <input type="file" id="json-file" accept=".json,application/json" hidden>
@@ -26,4 +30,4 @@
   </form>
   <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
 </dialog>
-<script type="module" src="/admin-v5.js"></script>
+<script type="module" src="/admin-v6.js"></script>

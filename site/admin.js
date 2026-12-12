@@ -164,14 +164,18 @@ function fill(settings) {
   showLogo(logoPreview, draftLogo);
   editor.replaceChildren();
   settings.references.forEach(addReference);
-  for (const input of sectionInputs) input.value = settings.sections[input.dataset.section];
+  for (const input of sectionInputs) {
+    const value = settings.sections[input.dataset.section];
+    if (input.type === "checkbox") input.checked = value === true;
+    else input.value = value ?? "";
+  }
 }
 
 function draft() {
   return {
     version: 1,
     logo: draftLogo,
-    sections: Object.fromEntries(sectionInputs.map((input) => [input.dataset.section, input.value.trim()])),
+    sections: Object.fromEntries(sectionInputs.map((input) => [input.dataset.section, input.type === "checkbox" ? input.checked : input.value.trim()])),
     references: [...editor.children].map((item) =>
       Object.fromEntries(fields.map(({ key }) => [key, item.querySelector(`[name="${key}"]`).value.trim()])),
     ),
@@ -250,7 +254,8 @@ function isImport(data) {
     if (!data.sections || typeof data.sections !== "object" || Array.isArray(data.sections)) return false;
     if (sectionInputs.some((input) => {
       const value = data.sections[input.dataset.section];
-      return value !== undefined && (typeof value !== "string" || value.length > input.maxLength);
+      if (value === undefined) return false;
+      return input.type === "checkbox" ? typeof value !== "boolean" : typeof value !== "string" || value.length > input.maxLength;
     })) return false;
   }
   return data.references.every((project) => project && fields.every(({ key, type, limit }) =>

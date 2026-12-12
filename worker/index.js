@@ -10,9 +10,11 @@ const files = {
   "/admin.js": [assets.client, "text/javascript; charset=utf-8"],
   "/styles-v3.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v5.css": [assets.css, "text/css; charset=utf-8"],
+  "/styles-v6.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v5.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v6.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
@@ -56,15 +58,27 @@ function renderProjects(references) {
     (rest.length ? `<div class="project-list">${rest.map((project) => renderProject(project, false)).join("")}</div>` : "");
 }
 
+function sectionThumbnail(area) {
+  const bands = area === "references"
+    ? ["header", "reference-hero", "references", "footer"]
+    : ["header", "hero", "expertise", "about", "contact", "footer"];
+  return `<span class="admin-thumbnail" aria-hidden="true">${bands.map((band) =>
+    `<span class="admin-thumbnail-band thumbnail-${band}${band === area ? " thumbnail-active" : ""}"></span>`,
+  ).join("")}</span>`;
+}
+
 function renderSectionFields() {
-  return assets.sectionGroups.map(({ title, fields }, index) => {
+  return assets.sectionGroups.map(({ title, area, fields }, index) => {
     const controls = fields.map(({ key, label, type, max, optional }) => {
+      if (type === "checkbox") {
+        return `<label class="admin-toggle"><input data-section="${key}" type="checkbox"> ${escapeHtml(label)}</label>`;
+      }
       const attributes = `data-section="${key}" maxlength="${max}"${optional ? "" : " required"}`;
       return `<label>${escapeHtml(label)}${type === "textarea"
         ? `<textarea ${attributes} rows="3"></textarea>`
         : `<input ${attributes} type="${type ?? "text"}">`}</label>`;
     }).join("");
-    return `<details class="admin-section"${index === 0 ? " open" : ""}><summary>${escapeHtml(title)}</summary><fieldset aria-label="${escapeHtml(title)}">${controls}</fieldset></details>`;
+    return `<details class="admin-section"${index === 0 ? " open" : ""}><summary>${sectionThumbnail(area)}<span>${escapeHtml(title)}</span></summary><fieldset aria-label="${escapeHtml(title)}">${controls}</fieldset></details>`;
   }).join("");
 }
 
@@ -77,9 +91,14 @@ function handlePage(path, settings, canManage) {
     REFERENCES_CURRENT: isReferences ? 'aria-current="page"' : "",
   });
   const { sections } = settings;
-  const copy = Object.fromEntries(sectionFields.map(({ key }) => [key, escapeHtml(sections[key]).replace(/\r?\n/g, "<br>")]));
+  const copy = Object.fromEntries(sectionFields.filter(({ type }) => type !== "checkbox").map(({ key }) => [key, escapeHtml(sections[key]).replace(/\r?\n/g, "<br>")]));
   const footer = render(assets.footer, {
     FOOTER_TEXT: copy.FOOTER_TEXT,
+    FOOTER_CREDIT: sections.FOOTER_CREDIT_VISIBLE && copy.FOOTER_CREDIT_LABEL
+      ? sections.FOOTER_CREDIT_URL
+        ? `<a href="${escapeHtml(sections.FOOTER_CREDIT_URL)}">${copy.FOOTER_CREDIT_LABEL}</a>`
+        : `<span>${copy.FOOTER_CREDIT_LABEL}</span>`
+      : "",
     FOOTER_LINK: sections.FOOTER_LINK_URL
       ? `<a href="${escapeHtml(sections.FOOTER_LINK_URL)}">${copy.FOOTER_LINK_LABEL}</a>`
       : "",
@@ -94,7 +113,11 @@ function handlePage(path, settings, canManage) {
     CONTACT_TEL_HREF: sections.CONTACT_PHONE.replace(/[^+0-9]/g, ""),
     HEADER: header,
     FOOTER: footer,
-    ADMIN: canManage ? render(admin, { SECTION_FIELDS: renderSectionFields() }) : "",
+    ADMIN: canManage ? render(admin, {
+      SECTION_FIELDS: renderSectionFields(),
+      LOGO_THUMBNAIL: sectionThumbnail("header"),
+      REFERENCES_THUMBNAIL: sectionThumbnail("references"),
+    }) : "",
     PROJECTS: isReferences ? renderProjects(settings.references) : "",
   });
 }
@@ -170,6 +193,10 @@ function validateSections(input, fallback) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Site metinlerinin biçimi geçersiz.");
   const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, max, type }) => {
     const value = Object.hasOwn(input, key) ? input[key] : fallback[key];
+    if (type === "checkbox") {
+      if (typeof value !== "boolean") throw new Error(`${label} alanı açık veya kapalı olmalıdır.`);
+      return [key, value];
+    }
     if (optional && typeof value === "string" && !value.trim()) return [key, ""];
     const text = textField(value, max, label);
     if (type === "url") return [key, validateUrl(text, label)];

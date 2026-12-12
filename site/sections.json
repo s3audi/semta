@@ -1,14 +1,19 @@
 [
   {
     "title": "Alt bilgi (footer)",
+    "area": "footer",
     "fields": [
       {"key":"FOOTER_TEXT","label":"Alt bilgi metni","max":300,"type":"textarea","value":"Semta Elektrik İnşaat Sanayi Taahhüt Ticaret Limited Şirketi"},
       {"key":"FOOTER_LINK_LABEL","label":"Ek bağlantı adı (isteğe bağlı)","max":80,"optional":true,"value":""},
-      {"key":"FOOTER_LINK_URL","label":"Ek bağlantı adresi (isteğe bağlı)","type":"url","max":2048,"optional":true,"value":""}
+      {"key":"FOOTER_LINK_URL","label":"Ek bağlantı adresi (isteğe bağlı)","type":"url","max":2048,"optional":true,"value":""},
+      {"key":"FOOTER_CREDIT_VISIBLE","label":"Fotoğraf kredisini göster","type":"checkbox","value":true},
+      {"key":"FOOTER_CREDIT_LABEL","label":"Fotoğraf kredisi yazısı","max":140,"optional":true,"value":"Fotoğraf · Acode37, Wikimedia Commons"},
+      {"key":"FOOTER_CREDIT_URL","label":"Fotoğraf kredisi bağlantısı (isteğe bağlı)","type":"url","max":2048,"optional":true,"value":"https://commons.wikimedia.org/wiki/File:IFM_G%C3%B6rsel.jpg"}
     ]
   },
   {
     "title": "Ana sayfa giriş alanı",
+    "area": "hero",
     "fields": [
       {"key":"HERO_LABEL","label":"Başlık üstü yazı","max":80,"value":"1972’den bu yana"},
       {"key":"HERO_TITLE","label":"Ana başlık","max":120,"value":"Büyük projeler için elektrik altyapısı"},
@@ -18,6 +23,7 @@
   },
   {
     "title": "Uzmanlık",
+    "area": "expertise",
     "fields": [
       {"key":"EXPERTISE_TITLE","label":"Bölüm başlığı","max":120,"value":"Elektrik ve otomasyon sistemleri"},
       {"key":"SERVICE_ONE_TITLE","label":"Birinci hizmet başlığı","max":100,"value":"Elektrik altyapısı"},
@@ -30,6 +36,7 @@
   },
   {
     "title": "Kurumsal",
+    "area": "about",
     "fields": [
       {"key":"ABOUT_TITLE","label":"Bölüm başlığı","max":120,"value":"EMTA’dan Semta’ya"},
       {"key":"ABOUT_TEXT","label":"Şirket tanıtım metni","max":2400,"type":"textarea","value":"1972’de EMTA adıyla elektrik ve taahhüt sektöründe faaliyete başladık. Bugün Semta olarak konutlardan sanayi tesislerine ve kamu yapılarına uzanan projelerde çalışıyoruz. Tasarım ve saha uygulamalarını işverenler, yükleniciler ve proje ekipleriyle birlikte yürütüyoruz."}
@@ -37,6 +44,7 @@
   },
   {
     "title": "İletişim",
+    "area": "contact",
     "fields": [
       {"key":"CONTACT_TITLE","label":"Bölüm başlığı","max":120,"value":"Projenizi konuşalım."},
       {"key":"CONTACT_ACTION","label":"E-posta düğmesi yazısı","max":80,"value":"E-posta gönderin"},
