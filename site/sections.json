@@ -34,7 +34,20 @@
       {"key":"HERO_IMAGE_3","label":"3. slayt görseli","type":"image","max":2048,"optional":true,"value":"/medya/trios-2023.webp"},
       {"key":"HERO_CAPTION_3","label":"3. slayt açıklaması","max":140,"optional":true,"value":"Trios 2023"},
       {"key":"HERO_IMAGE_4","label":"4. slayt görseli","type":"image","max":2048,"optional":true,"value":"/medya/regnum-astrum-towers.webp"},
-      {"key":"HERO_CAPTION_4","label":"4. slayt açıklaması","max":140,"optional":true,"value":"Regnum Astrum Towers"}
+      {"key":"HERO_CAPTION_4","label":"4. slayt açıklaması","max":140,"optional":true,"value":"Regnum Astrum Towers"},
+      {"key":"HERO_INTERVAL","label":"Otomatik geçiş süresi (saniye)","type":"number","min":2,"max":30,"value":"7"},
+      {"key":"HERO_EFFECT","label":"Geçiş efekti","type":"select","options":{"fade":"Yumuşak geçiş","slide":"Yatay kaydırma","zoom":"Hafif yakınlaşma","none":"Efektsiz"},"value":"fade"},
+      {"key":"HERO_EFFECT_DURATION","label":"Efekt süresi (milisaniye)","type":"number","min":150,"max":999,"value":"520"}
+    ]
+  },
+  {
+    "title": "Referanslar kapağı",
+    "area": "reference-hero",
+    "fields": [
+      {"key":"REF_TITLE","label":"Sayfa başlığı","max":120,"value":"Referanslar"},
+      {"key":"REF_DESCRIPTION","label":"Kapak açıklaması","max":450,"type":"textarea","value":"Kamu, sanayi, konut ve karma kullanım projelerinden seçili çalışmalarımız."},
+      {"key":"REF_IMAGE","label":"Kapak görseli adresi (isteğe bağlı)","type":"image","max":2048,"optional":true,"value":""},
+      {"key":"REF_CAPTION","label":"Kapak görseli altyazısı (isteğe bağlı)","max":140,"optional":true,"value":""}
     ]
   },
   {
@@ -47,7 +60,13 @@
       {"key":"SERVICE_TWO_TITLE","label":"İkinci hizmet başlığı","max":100,"value":"Projelendirme"},
       {"key":"SERVICE_TWO_TEXT","label":"İkinci hizmet açıklaması","max":700,"type":"textarea","value":"Elektrik sistemlerinin tasarımı, teknik çizimleri ve saha uygulamasının proje ekipleriyle koordinasyonu."},
       {"key":"SERVICE_THREE_TITLE","label":"Üçüncü hizmet başlığı","max":100,"value":"Otomasyon"},
-      {"key":"SERVICE_THREE_TEXT","label":"Üçüncü hizmet açıklaması","max":700,"type":"textarea","value":"Bina ve tesislerin izleme ve kontrol ihtiyaçlarına yönelik otomasyon uygulamaları."}
+      {"key":"SERVICE_THREE_TEXT","label":"Üçüncü hizmet açıklaması","max":700,"type":"textarea","value":"Bina ve tesislerin izleme ve kontrol ihtiyaçlarına yönelik otomasyon uygulamaları."},
+      {"key":"SERVICE_FOUR_TITLE","label":"Pano imalatı başlığı","max":100,"value":"Elektrik pano imalatı"},
+      {"key":"SERVICE_FOUR_TEXT","label":"Pano imalatı açıklaması","max":700,"type":"textarea","value":"Tesisin ihtiyaçlarına göre dağıtım, aydınlatma ve kompanzasyon panoları."},
+      {"key":"SERVICE_FIVE_TITLE","label":"Yenilenebilir enerji başlığı","max":100,"value":"Yenilenebilir enerji"},
+      {"key":"SERVICE_FIVE_TEXT","label":"Yenilenebilir enerji açıklaması","max":700,"type":"textarea","value":"Yenilenebilir enerji uygulamalarında proje planlama ve uygulama desteği."},
+      {"key":"SERVICE_SIX_TITLE","label":"Gerilim sistemleri başlığı","max":100,"value":"Alçak ve orta gerilim"},
+      {"key":"SERVICE_SIX_TEXT","label":"Gerilim sistemleri açıklaması","max":700,"type":"textarea","value":"Trafo, jeneratör, enerji dağıtımı ve bina içi elektrik altyapısına yönelik sistemler."}
     ]
   },
   {
@@ -55,7 +74,9 @@
     "area": "about",
     "fields": [
       {"key":"ABOUT_TITLE","label":"Bölüm başlığı","max":120,"value":"EMTA’dan Semta’ya"},
-      {"key":"ABOUT_TEXT","label":"Şirket tanıtım metni","max":2400,"type":"textarea","value":"1972’de EMTA adıyla elektrik ve taahhüt sektöründe faaliyete başladık. Bugün Semta olarak konutlardan sanayi tesislerine ve kamu yapılarına uzanan projelerde çalışıyoruz. Tasarım ve saha uygulamalarını işverenler, yükleniciler ve proje ekipleriyle birlikte yürütüyoruz."}
+      {"key":"ABOUT_TEXT","label":"Şirket tanıtım metni","max":2400,"type":"textarea","value":"1972’de EMTA adıyla elektrik ve taahhüt sektöründe faaliyete başladık. Bugün Semta olarak konutlardan sanayi tesislerine ve kamu yapılarına uzanan projelerde çalışıyoruz. Tasarım ve saha uygulamalarını işverenler, yükleniciler ve proje ekipleriyle birlikte yürütüyoruz."},
+      {"key":"ABOUT_APPROACH_TITLE","label":"Çalışma yaklaşımı başlığı","max":120,"value":"Projeden saha uygulamasına"},
+      {"key":"ABOUT_APPROACH_TEXT","label":"Çalışma yaklaşımı metni","max":1800,"type":"textarea","value":"Elektrik sistemlerinin tasarımını uygulama ekipleriyle birlikte planlıyor, diğer disiplinlerle koordinasyonu proje aşamasında kuruyoruz. Saha çalışmalarını işveren ve yüklenici ekipleriyle birlikte yürütüyoruz."}
     ]
   },
   {

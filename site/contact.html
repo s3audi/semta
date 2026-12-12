@@ -1,0 +1,33 @@
+    <section class="section" aria-label="İletişim formu ve merkez ofis">
+      <div class="wrap contact-page-grid">
+        <div class="contact-form-card">
+          <h2>{{CONTACT_TITLE}}</h2>
+          {{CONTACT_STATUS}}
+          <form class="contact-form" method="post" action="/iletisim/mesaj">
+            <div class="contact-inputs">
+              <label>Adınız soyadınız<input name="name" autocomplete="name" maxlength="100" required></label>
+              <label>E-posta adresiniz<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+              <label>Telefon numaranız (isteğe bağlı)<input name="phone" type="tel" autocomplete="tel" maxlength="35"></label>
+              <label>Konu<input name="subject" maxlength="120" required></label>
+            </div>
+            <label>Mesajınız<textarea name="message" rows="6" maxlength="3000" required></textarea></label>
+            <div class="contact-trap" aria-hidden="true"><label>Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p>Verilerinizin işlenmesi hakkında <a href="/kvkk">KVKK Aydınlatma Metni</a>ni inceleyebilirsiniz.</p>
+            <button class="button button-primary" type="submit">Mesajı gönder</button>
+          </form>
+        </div>
+        <aside class="contact-office" aria-labelledby="merkez-ofis">
+          <h2 id="merkez-ofis">Merkez ofis</h2>
+          <address>
+            <p>{{CONTACT_ADDRESS}}</p>
+            <a href="tel:{{CONTACT_TEL_HREF}}">{{CONTACT_PHONE}}</a>
+            <a href="mailto:{{CONTACT_EMAIL_HREF}}">{{CONTACT_EMAIL}}</a>
+            <a class="text-link" href="mailto:{{CONTACT_EMAIL_HREF}}">{{CONTACT_ACTION}}</a>
+          </address>
+          <div class="contact-map" data-map-address="{{CONTACT_MAP_ADDRESS}}">
+            <button class="button map-load" type="button" hidden>Haritayı yükle</button>
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query={{CONTACT_MAP_QUERY}}">Google Haritalar’da yol tarifi alın</a>
+          </div>
+        </aside>
+      </div>
+    </section>

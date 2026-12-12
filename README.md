@@ -11,3 +11,5 @@ Yönetimi açmak için Worker’ın **Settings → Variables and Secrets** böl�
 Yerel deneme için `npx wrangler dev` çalıştırın. Yerel yönetim parolası, Git dışında tutulan `.dev.vars` dosyasında tanımlanabilir.
 
 Ana sayfa slaytları ve öne çıkan referans görselleri aynı R2 klasöründe barındırılır. Referans listesi [Semta Elektrik](https://www.semtaelektrik.com/referanslar) sayfasından düzenlenmiştir. Varsayılan görseller ilk isteklerinde R2’ye aktarılır.
+
+Hizmetlerimiz, Kurumsal ve İletişim bağımsız sayfalardır. İletişim formu mesajları, yönetim panelindeki **İletişim mesajları** kutusunda listelenir. İleti kayıtları site ayarlarıyla aynı özel R2 bağlantısında ayrı bir önek altında tutulur.

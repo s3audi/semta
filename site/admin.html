@@ -23,6 +23,15 @@
         <button type="button" class="admin-secondary" id="reference-add">Referans ekle</button>
       </fieldset>
     </details>
+    <details class="admin-section" id="contact-inbox">
+      <summary>İletişim mesajları</summary>
+      <div class="inbox-panel">
+        <p id="inbox-status" role="status"></p>
+        <div id="inbox-list"></div>
+        <button type="button" class="admin-secondary" id="inbox-more" hidden>Daha eski mesajlar</button>
+        <button type="button" class="admin-secondary" id="inbox-refresh">Listeyi yenile</button>
+      </div>
+    </details>
     <div class="admin-actions">
       <button type="button" class="admin-secondary" id="media-open">R2 fotoğraf arşivi</button>
       <button type="button" class="admin-secondary" id="json-import">JSON içe aktar</button>
@@ -47,4 +56,4 @@
   <div id="media-grid" class="media-grid"></div>
   <button type="button" class="admin-secondary" id="media-more" hidden>Daha fazla göster</button>
 </dialog>
-<script type="module" src="/admin-v8.js"></script>
+<script type="module" src="/admin-v9.js"></script>

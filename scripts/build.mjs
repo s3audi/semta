@@ -5,6 +5,11 @@ const site = new URL("../site/", import.meta.url);
 const files = [
   ["home", "index.html"],
   ["references", "references.html"],
+  ["contentPage", "content-page.html"],
+  ["services", "services.html"],
+  ["about", "about.html"],
+  ["contact", "contact.html"],
+  ["legal", "legal.json", "json"],
   ["header", "header.html"],
   ["footer", "footer.html"],
   ["admin", "admin.html"],
@@ -14,6 +19,7 @@ const files = [
   ["client", "admin.js"],
   ["heroScript", "hero-slides.js"],
   ["shortcut", "admin-shortcut.js"],
+  ["navigation", "site-navigation.js"],
   ["hero", "istanbul-finans-merkezi.webp", "base64"],
   ["favicon", "favicon.png", "base64"],
 ];

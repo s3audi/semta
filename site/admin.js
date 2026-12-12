@@ -187,6 +187,60 @@ async function pullProjectText(item, button) {
   }
 }
 
+const inbox = document.querySelector("#contact-inbox");
+const inboxStatus = document.querySelector("#inbox-status");
+const inboxList = document.querySelector("#inbox-list");
+const inboxMore = document.querySelector("#inbox-more");
+let inboxCursor = null;
+let inboxLoaded = false;
+let inboxLoading = false;
+
+function appendMessage(message) {
+  const entry = document.createElement("details");
+  entry.className = "reference-fields inbox-message";
+  const subject = document.createElement("summary");
+  const received = new Date(message.received);
+  const date = Number.isNaN(received.valueOf()) ? "" : received.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
+  subject.textContent = [message.subject, date].filter(Boolean).join(" · ");
+  const sender = document.createElement("p");
+  sender.textContent = [message.name, message.email, message.phone].filter(Boolean).join(" · ");
+  const content = document.createElement("p");
+  content.textContent = message.message;
+  entry.append(subject, sender, content);
+  inboxList.append(entry);
+}
+
+async function loadInbox(reset = false) {
+  if (inboxLoading) return;
+  if (reset) {
+    inboxCursor = null;
+    inboxList.replaceChildren();
+  }
+  inboxLoading = true;
+  inboxMore.disabled = true;
+  inboxStatus.textContent = "Mesajlar yükleniyor…";
+  try {
+    const query = inboxCursor ? "?" + new URLSearchParams({ cursor: inboxCursor }) : "";
+    const response = await fetch("/api/contact" + query);
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    data.messages.forEach(appendMessage);
+    inboxCursor = data.cursor;
+    inboxMore.hidden = !inboxCursor;
+    inboxLoaded = true;
+    inboxStatus.textContent = inboxList.children.length ? "" : "Henüz iletişim mesajı yok.";
+  } catch {
+    inboxStatus.textContent = "Mesajlar yüklenemedi. Listeyi yeniden açın veya yenileyin.";
+  } finally {
+    inboxLoading = false;
+    inboxMore.disabled = false;
+  }
+}
+
+inbox.addEventListener("toggle", () => { if (inbox.open && !inboxLoaded) loadInbox(); });
+inboxMore.addEventListener("click", () => loadInbox());
+document.querySelector("#inbox-refresh").addEventListener("click", () => loadInbox(true));
+
 function isMediaPath(value) {
   return typeof value === "string" && /^\/medya\/[^/?#]+\.(?:jpe?g|png|webp)$/i.test(value);
 }

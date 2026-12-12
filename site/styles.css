@@ -222,3 +222,60 @@ body, .logo-preview { --logo-height: var(--logo-desktop, 48px); }
 @media (prefers-reduced-motion: reduce) {
   .reference-image-toggle .rollover-image { transition: none; }
 }
+
+.site-nav { gap: clamp(.55rem, 1.5vw, 1.3rem); }
+.site-nav-group { position: relative; display: flex; align-items: center; }
+.site-submenu summary { display: grid; width: 1.3rem; min-height: 2.75rem; place-items: center; list-style: none; cursor: pointer; }
+.site-submenu summary::-webkit-details-marker { display: none; }
+.site-submenu summary::after { content: ""; width: .42rem; height: .42rem; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); }
+.site-submenu[open] summary::after { transform: rotate(225deg); }
+.site-submenu > div { position: absolute; z-index: 5; top: 100%; left: 0; display: grid; min-width: 13rem; padding: .3rem .65rem; border: 1px solid #657182; border-radius: .35rem; background: var(--deep); box-shadow: 0 .7rem 1.8rem #0005; }
+.site-submenu a { justify-content: flex-start; padding-inline: .3rem; }
+.home-page .hero { overflow: clip; }
+.hero-photo.slide-behind { z-index: -2; }
+.home-section-link { display: inline-block; margin-top: 1rem; }
+.about-grid > div > p:not(.label) { color: var(--muted); font-size: 1.08rem; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding-block: .35rem .85rem; border-top: 1px solid #ffffff32; }
+.footer-legal a { min-height: 2.75rem; justify-content: flex-start; font-size: .875rem; }
+.internal-hero { background: var(--navy); color: #fff; padding-block: max(8.25rem, calc(var(--logo-height) + 4rem)) clamp(2.5rem, 6vw, 5rem); }
+.internal-hero .label { color: var(--orange); }
+.internal-hero h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+.internal-hero h1 + p { margin-top: .9rem; max-width: 56ch; color: #e1e8ef; }
+.detail-grid { margin-top: 1.75rem; }
+.editorial-content p, .editorial-content .text-link, .legal-copy p { margin-top: .85rem; }
+.editorial-content p, .legal-copy { max-width: 75ch; }
+.legal-copy section + section, .legal-copy section + p { margin-top: 1.7rem; }
+.legal-copy h2 { font-size: clamp(1.3rem, 2.25vw, 1.85rem); }
+.contact-page-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 4vw, 3.75rem); align-items: start; }
+.contact-page-grid h2 { margin-bottom: 1.25rem; font-size: clamp(1.6rem, 3.4vw, 2.75rem); }
+.contact-form, .contact-form label { display: grid; gap: .35rem; }
+.contact-form { gap: .75rem; }
+.contact-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.contact-form input, .contact-form textarea, .admin select { width: 100%; padding: .55rem .65rem; border: 1px solid #828f9b; border-radius: .3rem; color: var(--ink); background: #fff; font: inherit; }
+.contact-form .button { justify-self: start; margin: 0; border: 0; cursor: pointer; font: inherit; font-weight: 750; }
+.contact-form p { font-size: .9rem; color: var(--muted); }
+.contact-trap { position: absolute; left: -10000px; }
+.contact-feedback { padding: .65rem .85rem; margin-bottom: .8rem; border: 1px solid #407851; color: #215a36; }
+.contact-feedback.error { border-color: #a34d35; color: #8b3c28; }
+.contact-office { padding: clamp(1rem, 3.2vw, 2rem); background: var(--panel); border-radius: .45rem; }
+.contact-office address a, .contact-office address p { color: var(--ink); }
+.contact-map { display: grid; gap: .6rem; margin-top: 1.65rem; }
+.contact-map iframe { width: 100%; height: 17rem; border: 0; border-radius: .25rem; }
+.contact-map .map-load { width: fit-content; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; }
+.contact-map .map-load[hidden] { display: none; }
+.inbox-panel { padding: 0 .75rem .75rem; }
+.inbox-panel button[hidden] { display: none; }
+.inbox-message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 48rem) {
+  .site-nav { gap: .55rem; }
+  .site-nav > a, .site-nav-group > a { font-size: .875rem; white-space: nowrap; }
+}
+@media (max-width: 38rem) {
+  .site-nav { gap: 0 .48rem; width: 100%; justify-content: flex-start; }
+  .site-submenu summary { width: .95rem; }
+  .site-submenu > div { left: auto; right: 0; }
+  .site-nav-group:nth-child(2) .site-submenu > div { right: auto; left: 0; }
+  .internal-hero { padding-top: max(9.2rem, calc(var(--logo-height) + 6.3rem)); }
+  .hero-inner { padding-top: max(8.25rem, calc(var(--logo-height) + 6.1rem)); }
+  .contact-page-grid, .contact-inputs { grid-template-columns: 1fr; }
+}

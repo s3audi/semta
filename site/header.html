@@ -1,11 +1,34 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Semta Elektrik İnşaat ana sayfa">{{LOGO}}</a>
-      <nav aria-label="Ana menü">
-        <a href="/#uzmanlik">Uzmanlık</a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="/" {{HOME_CURRENT}}>Ana Sayfa</a>
+        <div class="site-nav-group">
+          <a href="/kurumsal" {{ABOUT_CURRENT}}>Kurumsal</a>
+          <details class="site-submenu">
+            <summary aria-label="Kurumsal alt menüsü"></summary>
+            <div>
+              <a href="/kurumsal#hakkimizda">Hakkımızda</a>
+              <a href="/kurumsal#yaklasim">Çalışma yaklaşımımız</a>
+              <a href="/kurumsal#katalog">Kurumsal katalog</a>
+            </div>
+          </details>
+        </div>
+        <div class="site-nav-group">
+          <a href="/hizmetlerimiz" {{SERVICES_CURRENT}}>Hizmetlerimiz</a>
+          <details class="site-submenu">
+            <summary aria-label="Hizmetlerimiz alt menüsü"></summary>
+            <div>
+              <a href="/hizmetlerimiz#elektrik-taahhut">Elektrik taahhüt</a>
+              <a href="/hizmetlerimiz#projelendirme">Projelendirme</a>
+              <a href="/hizmetlerimiz#otomasyon">Otomasyon</a>
+              <a href="/hizmetlerimiz#pano">Pano imalatı</a>
+              <a href="/hizmetlerimiz#enerji">Yenilenebilir enerji</a>
+            </div>
+          </details>
+        </div>
         <a href="/referanslar" {{REFERENCES_CURRENT}}>Referanslar</a>
-        <a href="/#kurumsal">Kurumsal</a>
-        <a class="nav-contact" href="/#iletisim">İletişim</a>
+        <a class="nav-contact" href="/iletisim" {{CONTACT_CURRENT}}>İletişim</a>
       </nav>
     </div>
   </header>

@@ -11,13 +11,13 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles-v8.css">
+  <link rel="stylesheet" href="/styles-v9.css">
 </head>
 <body class="home-page" style="{{LOGO_SIZES}}">
   <a class="skip" href="#icerik">İçeriğe geç</a>
   {{HEADER}}
   <main id="icerik">
-    <section class="hero" id="baslangic" aria-labelledby="ana-baslik">
+    <section class="hero" id="baslangic" data-slide-interval="{{HERO_INTERVAL_MS}}" data-slide-effect="{{HERO_EFFECT}}" data-slide-duration="{{HERO_EFFECT_DURATION}}" aria-labelledby="ana-baslik">
       {{HERO_SLIDES}}
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -50,6 +50,7 @@
             <p>{{SERVICE_THREE_TEXT}}</p>
           </article>
         </div>
+        <a class="text-link home-section-link" href="/hizmetlerimiz">Tüm hizmetlerimiz</a>
       </div>
     </section>
 
@@ -59,7 +60,7 @@
           <p class="label"><span></span>Kurumsal</p>
           <h2 id="kurumsal-baslik">{{ABOUT_TITLE}}</h2>
         </div>
-        <p>{{ABOUT_TEXT}}</p>
+        <div><p>{{ABOUT_TEXT}}</p><a class="text-link home-section-link" href="/kurumsal">Kurumsal sayfası</a></div>
       </div>
     </section>
 
@@ -68,7 +69,7 @@
         <div>
           <p class="label"><span></span>İletişim</p>
           <h2 id="iletisim-baslik">{{CONTACT_TITLE}}</h2>
-          <a class="button button-primary" href="mailto:{{CONTACT_EMAIL_HREF}}">{{CONTACT_ACTION}}</a>
+          <a class="button button-primary" href="/iletisim">İletişim sayfası</a>
         </div>
         <address>
           <a href="tel:{{CONTACT_TEL_HREF}}">{{CONTACT_PHONE}}</a>

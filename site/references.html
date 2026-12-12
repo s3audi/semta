@@ -10,7 +10,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles-v8.css">
+  <link rel="stylesheet" href="/styles-v9.css">
 </head>
 <body class="references-page" style="{{LOGO_SIZES}}">
   <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -18,13 +18,13 @@
   <main id="icerik">
     <section class="hero references-hero" aria-labelledby="referans-baslik">
       <figure class="hero-photo">
-        <img src="/medya/istanbul-finans-merkezi.webp" alt="İstanbul Finans Merkezi kulelerinin akşam görünümü" width="1680" height="1258" fetchpriority="high">
-        <figcaption>İstanbul Finans Merkezi</figcaption>
+        <img src="{{REF_COVER_SRC}}" alt="" fetchpriority="high" referrerpolicy="no-referrer">
+        {{REF_COVER_CAPTION}}
       </figure>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1 id="referans-baslik">Referanslar</h1>
-          <p class="hero-summary">Kamu, sanayi, konut ve karma kullanım projelerinden seçili çalışmalarımız.</p>
+          <h1 id="referans-baslik">{{REF_TITLE}}</h1>
+          <p class="hero-summary">{{REF_DESCRIPTION}}</p>
         </div>
       </div>
     </section>

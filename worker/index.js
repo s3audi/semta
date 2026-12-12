@@ -1,3 +1,4 @@
+const contactPrefix = "semtacomtr/messages/";
 const settingsKey = "semtacomtr/settings-v1.json";
 const maxBodyBytes = 3_000_000;
 const mediaPrefix = "Semta/";
@@ -22,13 +23,17 @@ const files = {
   "/styles-v6.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v7.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v8.css": [assets.css, "text/css; charset=utf-8"],
+  "/styles-v9.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v5.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v6.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v7.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v8.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v9.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/site-navigation.js": [assets.navigation, "text/javascript; charset=utf-8"],
   "/hero-slides.js": [assets.heroScript, "text/javascript; charset=utf-8"],
+  "/hero-slides-v9.js": [assets.heroScript, "text/javascript; charset=utf-8"],
   "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
@@ -106,7 +111,7 @@ function renderSlideControls(slides) {
 }
 
 function sectionThumbnail(area) {
-  const bands = area === "references"
+  const bands = area === "references" || area === "reference-hero"
     ? ["header", "reference-hero", "references", "footer"]
     : ["header", "hero", "expertise", "about", "contact", "footer"];
   return `<span class="admin-thumbnail" aria-hidden="true">${bands.map((band) =>
@@ -116,9 +121,13 @@ function sectionThumbnail(area) {
 
 function renderSectionFields() {
   return assets.sectionGroups.map(({ title, area, fields }, index) => {
-    const controls = fields.map(({ key, label, type, min, max, optional }) => {
+    const controls = fields.map(({ key, label, type, min, max, optional, options }) => {
       if (type === "checkbox") {
         return `<label class="admin-toggle"><input data-section="${key}" type="checkbox"> ${escapeHtml(label)}</label>`;
+      }
+      if (type === "select") {
+        const choices = Object.entries(options).map(([value, text]) => `<option value="${value}">${escapeHtml(text)}</option>`).join("");
+        return `<label>${escapeHtml(label)}<select data-section="${key}" data-max="24">${choices}</select></label>`;
       }
       const limit = type === "number" ? `min="${min}" max="${max}" step="1"` : `maxlength="${max}"`;
       const attributes = `data-section="${key}" data-max="${max}" ${limit}${optional ? "" : " required"}`;
@@ -133,18 +142,61 @@ function renderSectionFields() {
   }).join("");
 }
 
-function handlePage(path, settings, canManage) {
-  const isReferences = path === "/referanslar" || path === "/referanslar/";
+const contentPages = {
+  "/hizmetlerimiz": {
+    title: "Hizmetlerimiz",
+    description: "Elektrik taahhüt, projelendirme, otomasyon ve enerji sistemleri.",
+    template: assets.services,
+  },
+  "/kurumsal": {
+    title: "Kurumsal",
+    description: "Semta Elektrik İnşaat’ın geçmişi, çalışma yaklaşımı ve kurumsal kataloğu.",
+    template: assets.about,
+  },
+  "/iletisim": {
+    title: "İletişim",
+    description: "Proje ve iş birliği talepleriniz için Semta Elektrik İnşaat merkez ofisi.",
+    template: assets.contact,
+  },
+};
+const slideEffects = { fade: true, slide: true, zoom: true, none: true };
+const publicPaths = new Set(["/", "/referanslar", "/yonetim", ...Object.keys(contentPages), ...Object.keys(assets.legal)]);
+
+function renderLegalContent(page) {
+  const sections = page.sections.map(([title, body]) =>
+    `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`,
+  ).join("");
+  const links = '<a class="text-link" href="/iletisim">İletişim bilgileri</a>';
+  const application = page === assets.legal["/kvkk/basvuru"] ? "" : ' · <a class="text-link" href="/kvkk/basvuru">KVKK başvuru yolları</a>';
+  return `<article class="section"><div class="wrap legal-copy">${sections}<p>${links}${application}</p></div></article>`;
+}
+
+function contactStatus(value) {
+  if (value === "alindi") return '<p class="contact-feedback" role="status">Mesajınız alındı.</p>';
+  if (value === "eksik") return '<p class="contact-feedback error" role="alert">Bilgileri kontrol edip mesajınızı yeniden gönderin.</p>';
+  if (value === "hata") return '<p class="contact-feedback error" role="alert">Mesaj kaydedilemedi. Tekrar deneyin veya ekranın sağındaki iletişim bilgilerini kullanın.</p>';
+  return "";
+}
+
+function handlePage(path, settings, canManage, status) {
+  const isReferences = path === "/referanslar";
+  const home = path === "/" || path === "/yonetim";
+  const page = contentPages[path] ?? assets.legal[path];
+  const current = (target) => target === path ? 'aria-current="page"' : "";
   const header = render(assets.header, {
     LOGO: settings.logo
       ? `<img class="custom-logo" src="${mediaNameFromPath(settings.logo) ? escapeHtml(settings.logo) : "/site-logo.webp"}" alt="" width="240" height="72">`
       : defaultLogo,
-    REFERENCES_CURRENT: isReferences ? 'aria-current="page"' : "",
+    HOME_CURRENT: current("/"),
+    ABOUT_CURRENT: current("/kurumsal"),
+    SERVICES_CURRENT: current("/hizmetlerimiz"),
+    CONTACT_CURRENT: current("/iletisim"),
+    REFERENCES_CURRENT: current("/referanslar"),
   });
   const { sections } = settings;
-  const slides = isReferences ? [] : getSlides(sections);
-  const desktopLogo = logoHeight(sections.LOGO_DESKTOP_HEIGHT, 24, 120, 48);
-  const mobileLogo = logoHeight(sections.LOGO_MOBILE_HEIGHT, 20, 88, 37);
+  const slides = home ? getSlides(sections) : [];
+  const desktopLogo = validatedInteger(sections.LOGO_DESKTOP_HEIGHT, 24, 120, 48);
+  const mobileLogo = validatedInteger(sections.LOGO_MOBILE_HEIGHT, 20, 88, 37);
   const copy = Object.fromEntries(sectionFields.filter(({ type }) => type !== "checkbox").map(({ key }) => [key, escapeHtml(sections[key]).replace(/\r?\n/g, "<br>")]));
   const footer = render(assets.footer, {
     FOOTER_TEXT: copy.FOOTER_TEXT,
@@ -161,12 +213,21 @@ function handlePage(path, settings, canManage) {
       : '<a class="admin-launch" id="admin-open" href="/yonetim" aria-keyshortcuts="Control+Alt+Shift+E">Yönetim</a>',
   });
   const admin = path === "/yonetim" ? assets.admin.replace("<dialog ", "<dialog data-auto-open ") : assets.admin;
-  return render(isReferences ? assets.references : assets.home, {
+  const referenceCaption = sections.REF_IMAGE ? sections.REF_CAPTION : sections.REF_CAPTION || "İstanbul Finans Merkezi";
+  const values = {
     ...copy,
     LOGO_SIZES: `--logo-desktop:${desktopLogo}px;--logo-mobile:${mobileLogo}px`,
     HERO_SLIDES: renderSlides(slides),
     HERO_CONTROLS: renderSlideControls(slides),
-    PAGE_SCRIPT: isReferences || slides.length > 1 ? '<script type="module" src="/hero-slides.js"></script>' : "",
+    HERO_INTERVAL_MS: String(1000 * validatedInteger(sections.HERO_INTERVAL, 2, 30, 7)),
+    HERO_EFFECT: Object.hasOwn(slideEffects, sections.HERO_EFFECT) ? sections.HERO_EFFECT : "fade",
+    HERO_EFFECT_DURATION: String(validatedInteger(sections.HERO_EFFECT_DURATION, 150, 999, 520)),
+    REF_COVER_SRC: escapeHtml(sections.REF_IMAGE || "/medya/istanbul-finans-merkezi.webp"),
+    REF_COVER_CAPTION: referenceCaption ? `<figcaption>${escapeHtml(referenceCaption)}</figcaption>` : "",
+    PAGE_SCRIPT: isReferences || slides.length > 1 ? '<script type="module" src="/hero-slides-v9.js"></script>' : "",
+    CONTACT_STATUS: contactStatus(status),
+    CONTACT_MAP_ADDRESS: escapeHtml(sections.CONTACT_ADDRESS.replace(/\s+/g, " ")),
+    CONTACT_MAP_QUERY: escapeHtml(encodeURIComponent(sections.CONTACT_ADDRESS.replace(/\s+/g, " "))),
     CONTACT_EMAIL_HREF: sections.CONTACT_EMAIL.split("@").map(encodeURIComponent).join("@"),
     CONTACT_TEL_HREF: sections.CONTACT_PHONE.replace(/[^+0-9]/g, ""),
     HEADER: header,
@@ -177,7 +238,16 @@ function handlePage(path, settings, canManage) {
       REFERENCES_THUMBNAIL: sectionThumbnail("references"),
     }) : "",
     PROJECTS: isReferences ? renderProjects(settings.references) : "",
-  });
+  };
+  if (page) {
+    return render(assets.contentPage, {
+      ...values,
+      PAGE_TITLE: escapeHtml(page.title),
+      PAGE_DESCRIPTION: escapeHtml(page.description),
+      PAGE_CONTENT: page.template ? render(page.template, values) : renderLegalContent(page),
+    });
+  }
+  return render(isReferences ? assets.references : assets.home, values);
 }
 
 async function ownerIsSignedIn(request, env) {
@@ -303,7 +373,7 @@ function mergeCatalog(existing) {
   return [...lead, ...source, ...custom];
 }
 
-function logoHeight(value, min, max, fallback) {
+function validatedInteger(value, min, max, fallback) {
   const height = typeof value === "string" && /^\d{1,3}$/.test(value) ? Number(value) : fallback;
   return Number.isInteger(height) && height >= min && height <= max ? height : fallback;
 }
@@ -311,15 +381,19 @@ function logoHeight(value, min, max, fallback) {
 function validateSections(input, fallback) {
   if (input === undefined) return fallback;
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Site metinlerinin biçimi geçersiz.");
-  const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, min, max, type }) => {
+  const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, min, max, type, options }) => {
     const value = Object.hasOwn(input, key) ? input[key] : fallback[key];
     if (type === "checkbox") {
       if (typeof value !== "boolean") throw new Error(`${label} alanı açık veya kapalı olmalıdır.`);
       return [key, value];
     }
     if (optional && typeof value === "string" && !value.trim()) return [key, ""];
+    if (type === "select") {
+      if (typeof value !== "string" || !Object.hasOwn(options, value)) throw new Error(`${label} geçersiz.`);
+      return [key, value];
+    }
     if (type === "number") {
-      const number = logoHeight(value, min, max, null);
+      const number = validatedInteger(value, min, max, null);
       if (number === null) throw new Error(`${label} için ${min}–${max} arasında tam sayı girin.`);
       return [key, String(number)];
     }
@@ -511,11 +585,84 @@ async function serveMedia(request, path, bucket, ctx) {
   });
 }
 
+function contactRedirect(siteUrl, result) {
+  return Response.redirect(new URL(`/iletisim?durum=${result}`, siteUrl), 303);
+}
+
+async function submitContact(request, url, bucket) {
+  const type = request.headers.get("Content-Type") ?? "";
+  if (request.method !== "POST") return new Response(null, { status: 405 });
+  if (request.headers.get("Origin") !== url.origin || !type.toLowerCase().startsWith("application/x-www-form-urlencoded")) {
+    return new Response(null, { status: 403 });
+  }
+
+  let fields;
+  try {
+    const reader = request.body?.getReader();
+    if (!reader) return contactRedirect(url, "eksik");
+    const decoder = new TextDecoder();
+    let query = "";
+    let size = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 45_000) {
+        await reader.cancel();
+        return contactRedirect(url, "eksik");
+      }
+      query += decoder.decode(value, { stream: true });
+    }
+    fields = new URLSearchParams(query + decoder.decode());
+  } catch {
+    return contactRedirect(url, "eksik");
+  }
+  if (fields.get("website")) return contactRedirect(url, "alindi");
+
+  const record = {};
+  try {
+    for (const [key, max] of [["name", 100], ["email", 160], ["subject", 120], ["message", 3000]]) {
+      record[key] = textField(fields.get(key), max, key);
+    }
+    const phone = fields.get("phone")?.trim() || "";
+    if (phone.length > 35 || !/^[+0-9(). -]*$/.test(phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(record.email)) {
+      return contactRedirect(url, "eksik");
+    }
+    record.phone = phone;
+  } catch {
+    return contactRedirect(url, "eksik");
+  }
+
+  record.received = new Date().toISOString();
+  const sortKey = String(9_999_999_999_999 - Date.now()).padStart(13, "0");
+  const key = `${contactPrefix}${sortKey}-${crypto.randomUUID()}.json`;
+  try {
+    await bucket.put(key, JSON.stringify(record), { httpMetadata: { contentType: "application/json" } });
+    return contactRedirect(url, "alindi");
+  } catch {
+    return contactRedirect(url, "hata");
+  }
+}
+
+async function contactInbox(request, url, bucket, canManage) {
+  if (!canManage) return json({ error: "Yönetim erişimi gerekli." }, 403);
+  if (request.method !== "GET") return new Response(null, { status: 405 });
+  const cursor = url.searchParams.get("cursor") || undefined;
+  const listed = await bucket.list({ prefix: contactPrefix, limit: 15, cursor });
+  const items = await Promise.all(listed.objects.map(async ({ key }) => {
+    const object = await bucket.get(key);
+    return object ? object.json() : null;
+  }));
+  return json({ messages: items.filter(Boolean), cursor: listed.truncated ? listed.cursor : null });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
+      if (url.pathname === "/iletisim/mesaj") return await submitContact(request, url, env.BUCKET);
       const canManage = await ownerIsSignedIn(request, env);
+      if (url.pathname === "/api/contact") return await contactInbox(request, url, env.BUCKET, canManage);
       if (url.pathname === "/api/media") return await mediaLibrary(request, url, env.MEDIA, canManage);
       if (url.pathname === "/api/settings") return await settingsRoute(request, env, canManage, url.origin);
       if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
@@ -526,10 +673,11 @@ export default {
           headers: { "Content-Type": type, "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" },
         });
       }
-      if (!["/", "/referanslar", "/referanslar/", "/yonetim", "/site-logo.webp"].includes(url.pathname)) {
+      const path = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
+      if (!publicPaths.has(path) && path !== "/site-logo.webp") {
         return new Response("Sayfa bulunamadı.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
-      if (url.pathname === "/yonetim" && !canManage) return adminRequired(env);
+      if (path === "/yonetim" && !canManage) return adminRequired(env);
       const { settings } = await loadSettings(env.BUCKET);
       if (url.pathname === "/site-logo.webp") {
         if (!settings.logo) return new Response(null, { status: 404 });
@@ -538,12 +686,12 @@ export default {
           headers: { "Content-Type": "image/webp", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
         });
       }
-      return new Response(request.method === "HEAD" ? null : handlePage(url.pathname, settings, canManage), {
+      return new Response(request.method === "HEAD" ? null : handlePage(path, settings, canManage, url.searchParams.get("durum")), {
         headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
       });
     } catch (error) {
       console.error("SemtaComTr request failed", url.pathname, error);
-      return url.pathname === "/api/settings" || url.pathname === "/api/media"
+      return url.pathname.startsWith("/api/")
         ? json({ error: "Ayarlar şu anda kaydedilemiyor veya yüklenemiyor." }, 503)
         : new Response("Sayfa şu anda yüklenemiyor.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }

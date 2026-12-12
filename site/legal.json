@@ -1,0 +1,49 @@
+{
+  "/kvkk": {
+    "title": "KVKK Aydınlatma Metni",
+    "description": "Semta web sitesi ve iletişim formunda kişisel verilerin işlenmesi.",
+    "sections": [
+      ["Veri sorumlusu", "Semta Elektrik İnşaat Sanayi Taahhüt Ticaret Limited Şirketi."],
+      ["Toplanan veriler ve amaç", "İletişim formundaki ad soyad, e-posta, varsa telefon, konu ve mesaj bilgileriniz elektronik ortamda alınır. Bu bilgiler, talebinizi incelemek, yanıtlamak ve bağlantılı iletişimi yürütmek için kullanılır."],
+      ["Hukuki sebepler", "Sözleşme kurulması veya ifasıyla doğrudan ilgili taleplerde Kanun’un 5/2(c), genel iletişim taleplerini yanıtlamak ve sürekliliğini sağlamak için temel hak ve özgürlüklerinize zarar vermemek kaydıyla 5/2(f) hükmü uygulanabilir. Bir hukuki yükümlülüğün yerine getirilmesi gerektiğinde 5/2(ç) hükmü esas alınır."],
+      ["Kimler erişebilir?", "Talebinizle ilgilenen yetkili şirket çalışanları ve sitenin barındırılması için gerekli teknik hizmet sağlayıcıları, görevleri kapsamında verilere erişebilir. Yasal zorunluluk halinde bilgiler yetkili kamu kurumlarıyla paylaşılabilir. Yurt dışı aktarım söz konusu olduğunda Kanun’un 9. maddesindeki şartlar dikkate alınır."],
+      ["Haklarınız", "Kanun’un 11. maddesi kapsamındaki bilgi alma, düzeltme, silme veya yok etme talep etme ve diğer haklarınızı KVKK Başvurusu sayfasındaki kanallardan kullanabilirsiniz."]
+    ]
+  },
+  "/gizlilik": {
+    "title": "Gizlilik Politikası",
+    "description": "Semta web sitesinde ilettiğiniz bilgilerin nasıl kullanıldığı.",
+    "sections": [
+      ["İletişim bilgileri", "Formdan ilettiğiniz bilgiler, talebinizi değerlendirmek ve size dönüş yapmak için site yönetimindeki mesaj kutusuna kaydedilir. Telefon numarası isteğe bağlıdır. Talebiniz için gerekmeyen kişisel bilgileri mesajınıza eklemeyin."],
+      ["Dış bağlantılar", "Bağlantı verdiğimiz hizmetlerin kendi gizlilik kuralları geçerlidir. İletişim sayfasındaki Google haritası, yüklemeyi seçtiğinizde Google ile bağlantı kurar."],
+      ["İletişim", "Web sitesiyle ilgili gizlilik sorularını İletişim sayfasındaki e-posta adresine iletebilirsiniz. Kanuni başvuru yöntemleri KVKK Başvurusu sayfasındadır."]
+    ]
+  },
+  "/cerez-politikasi": {
+    "title": "Çerez Politikası",
+    "description": "Bu web sitesindeki tarayıcı depolaması ve dış hizmetler hakkında bilgi.",
+    "sections": [
+      ["Site işlevleri", "Sitenin kendi ziyaretçi arayüzü reklam veya analiz çerezi oluşturmaz. Yönetim girişi için tarayıcının HTTP kimlik doğrulaması kullanılır. Barındırma altyapısındaki güvenlik ve ağ hizmetleri, ilgili güvenlik ayarlarına göre teknik bilgiler işleyebilir."],
+      ["Google Haritalar", "Harita, yalnızca yüklemeyi seçtiğinizde Google üzerinden açılır. Bu aşamada Google’ın çerezleri ve kendi gizlilik politikası devreye girebilir. Haritayı yüklemeden adresi okuyabilir ve yol tarifi bağlantısını kullanabilirsiniz."],
+      ["Tarayıcı ayarları", "Tarayıcınızın ayarlarından çerezleri inceleyebilir, temizleyebilir veya engelleyebilirsiniz."]
+    ]
+  },
+  "/kvkk/kisisel-veriler": {
+    "title": "Kişisel Verilerin İşlenmesi",
+    "description": "Semta web sitesindeki kişisel veri işleme ve saklama esasları.",
+    "sections": [
+      ["Varsayılan kapsam", "Bu sayfa Semta web sitesi üzerinden yürütülen iletişim ve site yönetimi süreçlerini kapsar. İletişim formunda gönderilen veriler, talebi değerlendirmek ve gerektiğinde yanıtlamak için kullanılır."],
+      ["Erişim ve saklama", "Mesaj kutusu yönetim girişiyle korunur. Başvuruların saklanması, talebin niteliği ve geçerli yasal yükümlülükler dikkate alınarak değerlendirilir."],
+      ["Başvuru", "Kanun’un 11. maddesindeki haklarınız için KVKK Başvurusu sayfasındaki yöntemleri kullanabilirsiniz."]
+    ]
+  },
+  "/kvkk/basvuru": {
+    "title": "KVKK Başvurusu",
+    "description": "Kişisel verilerinizle ilgili talebinizi Semta’ya iletme yolları.",
+    "sections": [
+      ["Başvuru kanalları", "Yazılı talebinizi Semta Elektrik İnşaat Sanayi Taahhüt Ticaret Limited Şirketine, İletişim sayfasındaki merkez ofis adresinden iletebilirsiniz. Daha önce şirkete bildirdiğiniz ve şirket kayıtlarında bulunan e-posta adresinizden de İletişim sayfasındaki e-posta adresine başvurabilirsiniz."],
+      ["Başvuruda belirtilecek bilgiler", "Adınız ve soyadınız, yazılı başvuruda imzanız, ilgili mevzuatın istediği kimlik bilgileri, tebligat adresiniz, varsa bildirime elverişli e-posta veya telefon numaranız ve talebinizin konusu. Konuya ilişkin bilgi ve belgeleri gerektiğinde ekleyebilirsiniz."],
+      ["Başvuru güvenliği", "Kimlik bilgilerinizi genel iletişim formuna yazmayın. Başvurunuzu, ilgili tebliğde belirtilen kanallardan, KVKK başvurusu olduğunu belirterek iletin."]
+    ]
+  }
+}

@@ -6,14 +6,38 @@ if (controls) {
   const dots = [...controls.querySelectorAll("[data-slide-to]")];
   const playback = controls.querySelector("[data-slide-play]");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const interval = Number(carousel.dataset.slideInterval) || 7000;
+  const effect = carousel.dataset.slideEffect;
+  const duration = Number(carousel.dataset.slideDuration) || 520;
+  const frames = {
+    fade: [{ opacity: 0 }, { opacity: 1 }],
+    slide: [{ opacity: 0.4, transform: "translateX(12%)" }, { opacity: 1, transform: "translateX(0)" }],
+    zoom: [{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "scale(1)" }],
+  };
+  let animation;
   let current = 0;
   let playing = !motion.matches;
   let interacting = false;
   let timer;
 
   function display(index, announce) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, position) => { slide.hidden = current !== position; });
+    const next = (index + slides.length) % slides.length;
+    if (next === current) return;
+    animation?.cancel();
+    const previous = slides[current];
+    current = next;
+    const active = slides[current];
+    const keyframes = !motion.matches && Object.hasOwn(frames, effect) ? frames[effect] : null;
+    slides.forEach((slide) => {
+      slide.hidden = slide !== active && (!keyframes || slide !== previous);
+      slide.classList.toggle("slide-behind", slide !== active);
+      if (slide === active) slide.removeAttribute("aria-hidden");
+      else slide.setAttribute("aria-hidden", "true");
+    });
+    if (keyframes) {
+      animation = active.animate(keyframes, { duration, easing: "ease-out" });
+      animation.onfinish = () => { previous.hidden = true; };
+    }
     dots.forEach((dot, position) => {
       if (current === position) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
@@ -29,7 +53,7 @@ if (controls) {
     timer = setTimeout(() => {
       display(current + 1, false);
       schedule();
-    }, 6500);
+    }, interval);
   }
 
   function setPlayback(enabled) {
