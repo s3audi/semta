@@ -144,3 +144,8 @@ footer a { text-underline-offset: .2em; }
 .project-list .project-with-image { display: grid; grid-template-columns: clamp(5rem, 12vw, 9rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .project-list .project-image { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .2rem; background: #dde4eb; }
 .pull-text { margin-bottom: .75rem; }
+
+.admin-section { margin-block: .75rem; border: 1px solid var(--line); border-radius: .35rem; }
+.admin-section > summary { padding: .55rem .75rem; font-weight: 700; cursor: pointer; }
+.admin-section > fieldset { border: 0; margin: 0; padding-top: 0; }
+.footer-inner > p, .footer-inner > a, .contact address { overflow-wrap: anywhere; }

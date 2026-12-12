@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Semta Elektrik İnşaat | Elektrik Taahhüt ve Otomasyon</title>
+  <title>Semta Elektrik İnşaat | Elektrik Taahhüt ve {{SERVICE_THREE_TITLE}}</title>
   <meta name="description" content="Semta Elektrik İnşaat, 1972’ye uzanan deneyimiyle konut, sanayi ve kamu projelerinde elektrik altyapısı ve otomasyon uygulamaları gerçekleştirir.">
   <meta name="theme-color" content="#101b27">
   <meta property="og:title" content="Semta Elektrik İnşaat">
@@ -11,7 +11,7 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles-v3.css">
+  <link rel="stylesheet" href="/styles-v5.css">
 </head>
 <body class="home-page">
   <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -24,10 +24,10 @@
       </figure>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="label"><span></span>1972’den bu yana</p>
-          <h1 id="ana-baslik">Büyük projeler için elektrik altyapısı</h1>
-          <p class="hero-summary">Konut, sanayi ve kamu yapılarında elektrik taahhüt, projelendirme ve otomasyon uygulamaları.</p>
-          <a class="button button-primary" href="/referanslar">Projelerimizi inceleyin</a>
+          <p class="label"><span></span>{{HERO_LABEL}}</p>
+          <h1 id="ana-baslik">{{HERO_TITLE}}</h1>
+          <p class="hero-summary">{{HERO_SUMMARY}}</p>
+          <a class="button button-primary" href="/referanslar">{{HERO_ACTION}}</a>
         </div>
       </div>
     </section>
@@ -36,20 +36,20 @@
       <div class="wrap">
         <div class="section-intro">
           <p class="label"><span></span>Uzmanlık</p>
-          <h2 id="uzmanlik-baslik">Elektrik ve otomasyon sistemleri</h2>
+          <h2 id="uzmanlik-baslik">{{EXPERTISE_TITLE}}</h2>
         </div>
         <div class="service-grid">
           <article>
-            <h3>Elektrik altyapısı</h3>
-            <p>Konut, sanayi ve kamu yapılarında kuvvetli ve zayıf akım tesisatlarının saha uygulaması.</p>
+            <h3>{{SERVICE_ONE_TITLE}}</h3>
+            <p>{{SERVICE_ONE_TEXT}}</p>
           </article>
           <article>
-            <h3>Projelendirme</h3>
-            <p>Elektrik sistemlerinin tasarımı, teknik çizimleri ve saha uygulamasının proje ekipleriyle koordinasyonu.</p>
+            <h3>{{SERVICE_TWO_TITLE}}</h3>
+            <p>{{SERVICE_TWO_TEXT}}</p>
           </article>
           <article>
-            <h3>Otomasyon</h3>
-            <p>Bina ve tesislerin izleme ve kontrol ihtiyaçlarına yönelik otomasyon uygulamaları.</p>
+            <h3>{{SERVICE_THREE_TITLE}}</h3>
+            <p>{{SERVICE_THREE_TEXT}}</p>
           </article>
         </div>
       </div>
@@ -59,9 +59,9 @@
       <div class="wrap about-grid">
         <div>
           <p class="label"><span></span>Kurumsal</p>
-          <h2 id="kurumsal-baslik">EMTA’dan Semta’ya</h2>
+          <h2 id="kurumsal-baslik">{{ABOUT_TITLE}}</h2>
         </div>
-        <p>1972’de EMTA adıyla elektrik ve taahhüt sektöründe faaliyete başladık. Bugün Semta olarak konutlardan sanayi tesislerine ve kamu yapılarına uzanan projelerde çalışıyoruz. Tasarım ve saha uygulamalarını işverenler, yükleniciler ve proje ekipleriyle birlikte yürütüyoruz.</p>
+        <p>{{ABOUT_TEXT}}</p>
       </div>
     </section>
 
@@ -69,13 +69,13 @@
       <div class="wrap contact-grid">
         <div>
           <p class="label"><span></span>İletişim</p>
-          <h2 id="iletisim-baslik">Projenizi konuşalım.</h2>
-          <a class="button button-primary" href="mailto:info@semta.com.tr">E-posta gönderin</a>
+          <h2 id="iletisim-baslik">{{CONTACT_TITLE}}</h2>
+          <a class="button button-primary" href="mailto:{{CONTACT_EMAIL_HREF}}">{{CONTACT_ACTION}}</a>
         </div>
         <address>
-          <a href="tel:+902122109692">+90 212 210 96 92</a>
-          <a href="mailto:info@semta.com.tr">info@semta.com.tr</a>
-          <p>Regnum Astrum Towers, B2 Blok No: 7<br>Esenyurt, İstanbul</p>
+          <a href="tel:{{CONTACT_TEL_HREF}}">{{CONTACT_PHONE}}</a>
+          <a href="mailto:{{CONTACT_EMAIL_HREF}}">{{CONTACT_EMAIL}}</a>
+          <p>{{CONTACT_ADDRESS}}</p>
         </address>
       </div>
     </section>

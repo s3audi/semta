@@ -1,5 +1,6 @@
 const dialog = document.querySelector("#admin");
 const form = document.querySelector("#admin-form");
+const sectionInputs = [...form.querySelectorAll("[data-section]")];
 const status = document.querySelector("#admin-status");
 const editor = document.querySelector("#reference-editor");
 const logoPreview = document.querySelector("#logo-preview");
@@ -163,12 +164,14 @@ function fill(settings) {
   showLogo(logoPreview, draftLogo);
   editor.replaceChildren();
   settings.references.forEach(addReference);
+  for (const input of sectionInputs) input.value = settings.sections[input.dataset.section];
 }
 
 function draft() {
   return {
     version: 1,
     logo: draftLogo,
+    sections: Object.fromEntries(sectionInputs.map((input) => [input.dataset.section, input.value.trim()])),
     references: [...editor.children].map((item) =>
       Object.fromEntries(fields.map(({ key }) => [key, item.querySelector(`[name="${key}"]`).value.trim()])),
     ),
@@ -243,6 +246,13 @@ document.querySelector("#reference-add").addEventListener("click", () => {
 function isImport(data) {
   if (!data || data.version !== 1 || !Array.isArray(data.references) || data.references.length > 100) return false;
   if (data.logo !== null && (typeof data.logo !== "string" || !data.logo.startsWith(imagePrefix) || data.logo.length > 600_000)) return false;
+  if (data.sections !== undefined) {
+    if (!data.sections || typeof data.sections !== "object" || Array.isArray(data.sections)) return false;
+    if (sectionInputs.some((input) => {
+      const value = data.sections[input.dataset.section];
+      return value !== undefined && (typeof value !== "string" || value.length > input.maxLength);
+    })) return false;
+  }
   return data.references.every((project) => project && fields.every(({ key, type, limit }) =>
     (type === "url" && project[key] == null) || (typeof project[key] === "string" && project[key].length <= limit),
   ));
@@ -257,7 +267,7 @@ importFile.addEventListener("change", async () => {
     if (file.size > 3_000_000) throw new Error("JSON dosyası en fazla 3 MB olabilir.");
     const imported = JSON.parse(await file.text());
     if (!isImport(imported)) throw new Error("Dosya, SemtaComTr ayar biçimiyle uyumlu değil.");
-    fill(imported);
+    fill({ ...imported, sections: { ...draft().sections, ...imported.sections } });
     announce("Ayarlar taslağa aktarıldı. Yayımlamak için değişiklikleri kaydedin.");
   } catch (error) {
     announce(error instanceof SyntaxError ? "JSON dosyası okunamadı." : error.message, true);
@@ -275,8 +285,13 @@ document.querySelector("#json-export").addEventListener("click", () => {
   download.download = "SemtaComTr-ayarlar.json";
   download.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  announce("Logo ve referanslar JSON dosyasına aktarıldı.");
+  announce("Site metinleri, logo ve referanslar JSON dosyasına aktarıldı.");
 });
+
+form.addEventListener("invalid", (event) => {
+  const section = event.target.closest("details");
+  if (section) section.open = true;
+}, true);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -304,7 +319,9 @@ form.addEventListener("submit", async (event) => {
 });
 
 dialog.addEventListener("close", () => {
-  if (saved && document.body.classList.contains("references-page")) window.location.reload();
+  if (!saved) return;
+  if (dialog.hasAttribute("data-auto-open")) window.location.replace("/");
+  else window.location.reload();
 });
 
 if (dialog.hasAttribute("data-auto-open")) openAdmin();

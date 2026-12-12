@@ -1,0 +1,48 @@
+[
+  {
+    "title": "Alt bilgi (footer)",
+    "fields": [
+      {"key":"FOOTER_TEXT","label":"Alt bilgi metni","max":300,"type":"textarea","value":"Semta Elektrik İnşaat Sanayi Taahhüt Ticaret Limited Şirketi"},
+      {"key":"FOOTER_LINK_LABEL","label":"Ek bağlantı adı (isteğe bağlı)","max":80,"optional":true,"value":""},
+      {"key":"FOOTER_LINK_URL","label":"Ek bağlantı adresi (isteğe bağlı)","type":"url","max":2048,"optional":true,"value":""}
+    ]
+  },
+  {
+    "title": "Ana sayfa giriş alanı",
+    "fields": [
+      {"key":"HERO_LABEL","label":"Başlık üstü yazı","max":80,"value":"1972’den bu yana"},
+      {"key":"HERO_TITLE","label":"Ana başlık","max":120,"value":"Büyük projeler için elektrik altyapısı"},
+      {"key":"HERO_SUMMARY","label":"Giriş açıklaması","max":450,"type":"textarea","value":"Konut, sanayi ve kamu yapılarında elektrik taahhüt, projelendirme ve otomasyon uygulamaları."},
+      {"key":"HERO_ACTION","label":"Proje düğmesi yazısı","max":80,"value":"Projelerimizi inceleyin"}
+    ]
+  },
+  {
+    "title": "Uzmanlık",
+    "fields": [
+      {"key":"EXPERTISE_TITLE","label":"Bölüm başlığı","max":120,"value":"Elektrik ve otomasyon sistemleri"},
+      {"key":"SERVICE_ONE_TITLE","label":"Birinci hizmet başlığı","max":100,"value":"Elektrik altyapısı"},
+      {"key":"SERVICE_ONE_TEXT","label":"Birinci hizmet açıklaması","max":700,"type":"textarea","value":"Konut, sanayi ve kamu yapılarında kuvvetli ve zayıf akım tesisatlarının saha uygulaması."},
+      {"key":"SERVICE_TWO_TITLE","label":"İkinci hizmet başlığı","max":100,"value":"Projelendirme"},
+      {"key":"SERVICE_TWO_TEXT","label":"İkinci hizmet açıklaması","max":700,"type":"textarea","value":"Elektrik sistemlerinin tasarımı, teknik çizimleri ve saha uygulamasının proje ekipleriyle koordinasyonu."},
+      {"key":"SERVICE_THREE_TITLE","label":"Üçüncü hizmet başlığı","max":100,"value":"Otomasyon"},
+      {"key":"SERVICE_THREE_TEXT","label":"Üçüncü hizmet açıklaması","max":700,"type":"textarea","value":"Bina ve tesislerin izleme ve kontrol ihtiyaçlarına yönelik otomasyon uygulamaları."}
+    ]
+  },
+  {
+    "title": "Kurumsal",
+    "fields": [
+      {"key":"ABOUT_TITLE","label":"Bölüm başlığı","max":120,"value":"EMTA’dan Semta’ya"},
+      {"key":"ABOUT_TEXT","label":"Şirket tanıtım metni","max":2400,"type":"textarea","value":"1972’de EMTA adıyla elektrik ve taahhüt sektöründe faaliyete başladık. Bugün Semta olarak konutlardan sanayi tesislerine ve kamu yapılarına uzanan projelerde çalışıyoruz. Tasarım ve saha uygulamalarını işverenler, yükleniciler ve proje ekipleriyle birlikte yürütüyoruz."}
+    ]
+  },
+  {
+    "title": "İletişim",
+    "fields": [
+      {"key":"CONTACT_TITLE","label":"Bölüm başlığı","max":120,"value":"Projenizi konuşalım."},
+      {"key":"CONTACT_ACTION","label":"E-posta düğmesi yazısı","max":80,"value":"E-posta gönderin"},
+      {"key":"CONTACT_EMAIL","label":"E-posta adresi","max":160,"type":"email","value":"info@semta.com.tr"},
+      {"key":"CONTACT_PHONE","label":"Telefon numarası","max":35,"type":"tel","value":"+90 212 210 96 92"},
+      {"key":"CONTACT_ADDRESS","label":"Adres","max":600,"type":"textarea","value":"Regnum Astrum Towers, B2 Blok No: 7\nEsenyurt, İstanbul"}
+    ]
+  }
+]

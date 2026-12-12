@@ -9,6 +9,7 @@ const files = [
   ["footer", "footer.html"],
   ["admin", "admin.html"],
   ["defaults", "references.json", "json"],
+  ["sectionGroups", "sections.json", "json"],
   ["css", "styles.css"],
   ["client", "admin.js"],
   ["shortcut", "admin-shortcut.js"],

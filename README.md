@@ -1,6 +1,6 @@
 # SemtaComTr
 
-Semta Elektrik İnşaat’ın kurumsal sitesi. Ana sayfa ve Referanslar sayfası Cloudflare Worker üzerinden sunulur. Logo ve referanslar Worker’a bağlı R2 alanında saklanır.
+Semta Elektrik İnşaat’ın kurumsal sitesi. Ana sayfa ve Referanslar sayfası Cloudflare Worker üzerinden sunulur. Logo, referanslar ve düzenlenebilir site metinleri Worker’a bağlı R2 alanında saklanır.
 
 ## Cloudflare yayını
 

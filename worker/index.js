@@ -1,14 +1,18 @@
 const settingsKey = "semtacomtr/settings-v1.json";
 const maxBodyBytes = 3_000_000;
 const defaultLogo = '<span class="mark" aria-hidden="true"></span><span class="brand-name">SEMTA<small>ELEKTRİK İNŞAAT</small></span>';
-const defaultSettings = { version: 1, logo: null, references: assets.defaults };
+const sectionFields = assets.sectionGroups.flatMap((group) => group.fields);
+const sectionDefaults = Object.fromEntries(sectionFields.map(({ key, value }) => [key, value]));
+const defaultSettings = { version: 1, logo: null, references: assets.defaults, sections: sectionDefaults };
 const imagePrefix = "data:image/webp;base64,";
 const files = {
   "/styles.css": [assets.css, "text/css; charset=utf-8"],
   "/admin.js": [assets.client, "text/javascript; charset=utf-8"],
   "/styles-v3.css": [assets.css, "text/css; charset=utf-8"],
+  "/styles-v5.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v5.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
@@ -52,6 +56,18 @@ function renderProjects(references) {
     (rest.length ? `<div class="project-list">${rest.map((project) => renderProject(project, false)).join("")}</div>` : "");
 }
 
+function renderSectionFields() {
+  return assets.sectionGroups.map(({ title, fields }, index) => {
+    const controls = fields.map(({ key, label, type, max, optional }) => {
+      const attributes = `data-section="${key}" maxlength="${max}"${optional ? "" : " required"}`;
+      return `<label>${escapeHtml(label)}${type === "textarea"
+        ? `<textarea ${attributes} rows="3"></textarea>`
+        : `<input ${attributes} type="${type ?? "text"}">`}</label>`;
+    }).join("");
+    return `<details class="admin-section"${index === 0 ? " open" : ""}><summary>${escapeHtml(title)}</summary><fieldset aria-label="${escapeHtml(title)}">${controls}</fieldset></details>`;
+  }).join("");
+}
+
 function handlePage(path, settings, canManage) {
   const isReferences = path === "/referanslar" || path === "/referanslar/";
   const header = render(assets.header, {
@@ -60,16 +76,25 @@ function handlePage(path, settings, canManage) {
       : defaultLogo,
     REFERENCES_CURRENT: isReferences ? 'aria-current="page"' : "",
   });
+  const { sections } = settings;
+  const copy = Object.fromEntries(sectionFields.map(({ key }) => [key, escapeHtml(sections[key]).replace(/\r?\n/g, "<br>")]));
   const footer = render(assets.footer, {
+    FOOTER_TEXT: copy.FOOTER_TEXT,
+    FOOTER_LINK: sections.FOOTER_LINK_URL
+      ? `<a href="${escapeHtml(sections.FOOTER_LINK_URL)}">${copy.FOOTER_LINK_LABEL}</a>`
+      : "",
     ADMIN_BUTTON: canManage
       ? '<button type="button" class="admin-launch" id="admin-open" aria-keyshortcuts="Control+Alt+Shift+E">Yönetim</button>'
       : '<a class="admin-launch" id="admin-open" href="/yonetim" aria-keyshortcuts="Control+Alt+Shift+E">Yönetim</a>',
   });
   const admin = path === "/yonetim" ? assets.admin.replace("<dialog ", "<dialog data-auto-open ") : assets.admin;
   return render(isReferences ? assets.references : assets.home, {
+    ...copy,
+    CONTACT_EMAIL_HREF: sections.CONTACT_EMAIL.split("@").map(encodeURIComponent).join("@"),
+    CONTACT_TEL_HREF: sections.CONTACT_PHONE.replace(/[^+0-9]/g, ""),
     HEADER: header,
     FOOTER: footer,
-    ADMIN: canManage ? admin : "",
+    ADMIN: canManage ? render(admin, { SECTION_FIELDS: renderSectionFields() }) : "",
     PROJECTS: isReferences ? renderProjects(settings.references) : "",
   });
 }
@@ -105,9 +130,9 @@ function adminRequired(env) {
 
 async function loadSettings(bucket) {
   const object = await bucket.get(settingsKey);
-  return object
-    ? { revision: object.etag, settings: await object.json() }
-    : { revision: null, settings: defaultSettings };
+  if (!object) return { revision: null, settings: defaultSettings };
+  const saved = await object.json();
+  return { revision: object.etag, settings: { ...saved, sections: { ...sectionDefaults, ...saved.sections } } };
 }
 
 function validateLogo(logo) {
@@ -140,7 +165,29 @@ function validateUrl(value, label) {
   return url.href;
 }
 
-function validateSettings(input) {
+function validateSections(input, fallback) {
+  if (input === undefined) return fallback;
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Site metinlerinin biçimi geçersiz.");
+  const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, max, type }) => {
+    const value = Object.hasOwn(input, key) ? input[key] : fallback[key];
+    if (optional && typeof value === "string" && !value.trim()) return [key, ""];
+    const text = textField(value, max, label);
+    if (type === "url") return [key, validateUrl(text, label)];
+    if (type === "email" && !/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(text)) {
+      throw new Error("Geçerli bir e-posta adresi girin.");
+    }
+    if (type === "tel" && (!/^\+?[0-9(). -]+$/.test(text) || text.replace(/\D/g, "").length < 5)) {
+      throw new Error("Geçerli bir telefon numarası girin.");
+    }
+    return [key, text];
+  }));
+  if (Boolean(sections.FOOTER_LINK_LABEL) !== Boolean(sections.FOOTER_LINK_URL)) {
+    throw new Error("Alt bilgi bağlantısının adını ve adresini birlikte girin.");
+  }
+  return sections;
+}
+
+function validateSettings(input, currentSections) {
   if (!input || input.version !== 1 || !Array.isArray(input.references) || input.references.length > 100) {
     throw new Error("Sürüm 1 biçiminde ve en fazla 100 referans içeren bir JSON dosyası kullanın.");
   }
@@ -156,7 +203,7 @@ function validateSettings(input) {
       textUrl: validateUrl(project.textUrl ?? "", `${label} metin URL’si`),
     };
   });
-  return { version: 1, logo: validateLogo(input.logo), references };
+  return { version: 1, logo: validateLogo(input.logo), references, sections: validateSections(input.sections, currentSections) };
 }
 
 async function readJson(request) {
@@ -197,7 +244,8 @@ async function settingsRoute(request, env, canManage, origin) {
     if (revision !== null && (typeof revision !== "string" || !/^[0-9a-f]{32}$/i.test(revision))) {
       throw new Error("Sürüm bilgisi geçersiz. Yönetim menüsünü yeniden açın.");
     }
-    settings = validateSettings(submitted.settings);
+    const { settings: current } = await loadSettings(env.BUCKET);
+    settings = validateSettings(submitted.settings, current.sections);
   } catch (error) {
     return json({ error: error instanceof SyntaxError ? "JSON dosyası okunamadı." : error.message }, 400);
   }
