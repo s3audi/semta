@@ -165,3 +165,12 @@ footer a { text-underline-offset: .2em; }
 .thumbnail-references { flex: 3; background: linear-gradient(90deg, #7992a7 48%, white 48% 52%, #d6dce2 52%); }
 .thumbnail-active { z-index: 1; outline: 2px solid var(--orange); outline-offset: -1px; }
 .footer-inner > span { overflow-wrap: anywhere; }
+
+.media-dialog { width: min(55rem, calc(100% - 1.5rem)); }
+.media-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: 1rem; }
+.media-dialog [hidden] { display: none !important; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: .65rem; }
+.media-tile { min-width: 0; display: grid; align-content: start; gap: .4rem; padding: .5rem; border: 1px solid var(--line); border-radius: .3rem; }
+.media-tile img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--panel); border-radius: .2rem; }
+.media-tile p, #media-status { overflow-wrap: anywhere; }
+.media-picker, #media-more { margin-top: .4rem; margin-bottom: .65rem; }

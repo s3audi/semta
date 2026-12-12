@@ -1,5 +1,14 @@
 const settingsKey = "semtacomtr/settings-v1.json";
 const maxBodyBytes = 3_000_000;
+const mediaPrefix = "Semta/";
+const mediaRoute = "/medya/";
+const maxImageBytes = 8_000_000;
+const mediaTypes = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
 const defaultLogo = '<span class="mark" aria-hidden="true"></span><span class="brand-name">SEMTA<small>ELEKTRİK İNŞAAT</small></span>';
 const sectionFields = assets.sectionGroups.flatMap((group) => group.fields);
 const sectionDefaults = Object.fromEntries(sectionFields.map(({ key, value }) => [key, value]));
@@ -11,10 +20,12 @@ const files = {
   "/styles-v3.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v5.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v6.css": [assets.css, "text/css; charset=utf-8"],
+  "/styles-v7.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v5.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v6.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v7.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
@@ -74,6 +85,9 @@ function renderSectionFields() {
         return `<label class="admin-toggle"><input data-section="${key}" type="checkbox"> ${escapeHtml(label)}</label>`;
       }
       const attributes = `data-section="${key}" maxlength="${max}"${optional ? "" : " required"}`;
+      if (type === "image") {
+        return `<label>${escapeHtml(label)}<input ${attributes} type="text" inputmode="url"></label><button type="button" class="admin-secondary media-picker" id="hero-media">R2’den kapak görseli seç</button>`;
+      }
       return `<label>${escapeHtml(label)}${type === "textarea"
         ? `<textarea ${attributes} rows="3"></textarea>`
         : `<input ${attributes} type="${type ?? "text"}">`}</label>`;
@@ -86,7 +100,7 @@ function handlePage(path, settings, canManage) {
   const isReferences = path === "/referanslar" || path === "/referanslar/";
   const header = render(assets.header, {
     LOGO: settings.logo
-      ? '<img class="custom-logo" src="/site-logo.webp" alt="" width="240" height="72">'
+      ? `<img class="custom-logo" src="${mediaNameFromPath(settings.logo) ? escapeHtml(settings.logo) : "/site-logo.webp"}" alt="" width="240" height="72">`
       : defaultLogo,
     REFERENCES_CURRENT: isReferences ? 'aria-current="page"' : "",
   });
@@ -109,6 +123,11 @@ function handlePage(path, settings, canManage) {
   const admin = path === "/yonetim" ? assets.admin.replace("<dialog ", "<dialog data-auto-open ") : assets.admin;
   return render(isReferences ? assets.references : assets.home, {
     ...copy,
+    HERO_SRC: sections.HERO_IMAGE_URL ? escapeHtml(sections.HERO_IMAGE_URL) : "/istanbul-finans-merkezi.webp",
+    HERO_ALT: sections.HERO_IMAGE_URL ? escapeHtml(sections.HERO_IMAGE_CAPTION) : "İstanbul Finans Merkezi kulelerinin akşam görünümü",
+    HERO_CAPTION: sections.HERO_IMAGE_URL
+      ? copy.HERO_IMAGE_CAPTION ? `<figcaption>${copy.HERO_IMAGE_CAPTION}</figcaption>` : ""
+      : "<figcaption>İstanbul Finans Merkezi</figcaption>",
     CONTACT_EMAIL_HREF: sections.CONTACT_EMAIL.split("@").map(encodeURIComponent).join("@"),
     CONTACT_TEL_HREF: sections.CONTACT_PHONE.replace(/[^+0-9]/g, ""),
     HEADER: header,
@@ -159,7 +178,7 @@ async function loadSettings(bucket) {
 }
 
 function validateLogo(logo) {
-  if (logo === null) return null;
+  if (logo === null || mediaNameFromPath(logo)) return logo;
   if (typeof logo !== "string" || !logo.startsWith(imagePrefix) || logo.length > 600_000) {
     throw new Error("Logo, geçerli bir WebP dosyası olmalıdır.");
   }
@@ -188,6 +207,30 @@ function validateUrl(value, label) {
   return url.href;
 }
 
+function imageType(name) {
+  if (!name || name.length > 240 || /[/\\\x00-\x1f\x7f]/.test(name)) return null;
+  const extension = name.split(".").at(-1).toLowerCase();
+  return name.includes(".") && Object.hasOwn(mediaTypes, extension) ? mediaTypes[extension] : null;
+}
+
+function mediaUrl(name) {
+  return mediaRoute + encodeURIComponent(name);
+}
+
+function mediaNameFromPath(path) {
+  if (typeof path !== "string" || !path.startsWith(mediaRoute)) return null;
+  try {
+    const name = decodeURIComponent(path.slice(mediaRoute.length));
+    return imageType(name) && mediaUrl(name) === path ? name : null;
+  } catch {
+    return null;
+  }
+}
+
+function validateImageUrl(value, label) {
+  return mediaNameFromPath(value) ? value : validateUrl(value, label);
+}
+
 function validateSections(input, fallback) {
   if (input === undefined) return fallback;
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Site metinlerinin biçimi geçersiz.");
@@ -200,6 +243,7 @@ function validateSections(input, fallback) {
     if (optional && typeof value === "string" && !value.trim()) return [key, ""];
     const text = textField(value, max, label);
     if (type === "url") return [key, validateUrl(text, label)];
+    if (type === "image") return [key, validateImageUrl(text, label)];
     if (type === "email" && !/^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(text)) {
       throw new Error("Geçerli bir e-posta adresi girin.");
     }
@@ -226,7 +270,7 @@ function validateSettings(input, currentSections) {
       category: textField(project.category, 55, `${label} kategorisi`),
       description: textField(project.description, 2000, `${label} açıklaması`),
       url: validateUrl(project.url ?? "", `${label} proje bağlantısı`),
-      imageUrl: validateUrl(project.imageUrl ?? "", `${label} görsel URL’si`),
+      imageUrl: validateImageUrl(project.imageUrl ?? "", `${label} görsel URL’si`),
       textUrl: validateUrl(project.textUrl ?? "", `${label} metin URL’si`),
     };
   });
@@ -282,13 +326,98 @@ async function settingsRoute(request, env, canManage, origin) {
   return json({ revision: stored.etag, settings });
 }
 
+function matchesImage(bytes, type) {
+  const signature = (...values) => values.every((value, index) => bytes[index] === value);
+  if (type === "image/jpeg") return signature(255, 216, 255);
+  if (type === "image/png") return signature(137, 80, 78, 71, 13, 10, 26, 10);
+  return signature(82, 73, 70, 70) && bytes[8] === 87 && bytes[9] === 69 && bytes[10] === 66 && bytes[11] === 80;
+}
+
+function mediaItem(object) {
+  const name = object.key.slice(mediaPrefix.length);
+  return { url: mediaUrl(name), name: object.customMetadata?.name || name };
+}
+
+async function mediaLibrary(request, url, bucket, canManage) {
+  if (!canManage) return json({ error: "Fotoğraf arşivine erişim yetkiniz yok." }, 403);
+  if (request.method === "GET") {
+    const cursor = url.searchParams.get("cursor") || undefined;
+    const results = await bucket.list({
+      prefix: mediaPrefix,
+      delimiter: "/",
+      limit: 40,
+      cursor,
+      include: ["customMetadata"],
+    });
+    return json({
+      items: results.objects.filter((object) => imageType(object.key.slice(mediaPrefix.length))).map(mediaItem),
+      cursor: results.truncated ? results.cursor : null,
+    });
+  }
+  if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor." }, 405);
+  if (request.headers.get("Origin") !== url.origin) return json({ error: "İstek doğrulanamadı." }, 403);
+
+  const type = request.headers.get("Content-Type");
+  const extension = Object.keys(mediaTypes).find((key) => mediaTypes[key] === type);
+  if (!extension || !request.body) return json({ error: "JPEG, PNG veya WebP yükleyin." }, 415);
+  const reader = request.body.getReader();
+  const chunks = [];
+  let length = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > maxImageBytes) {
+      await reader.cancel();
+      return json({ error: "Görsel en fazla 8 MB olabilir." }, 413);
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  if (!matchesImage(bytes, type)) return json({ error: "Görselin dosya biçimi geçersiz." }, 415);
+
+  const downloadName = url.searchParams.get("name")?.split(/[/\\]/).at(-1)?.replace(/[\x00-\x1f\x7f]/g, "").trim().slice(0, 160);
+  const base = (downloadName ?? "").replace(/\.[^.]*$/, "").toLowerCase().normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const name = `${base || "fotograf"}-${crypto.randomUUID()}.${extension}`;
+  const stored = await bucket.put(mediaPrefix + name, bytes, {
+    httpMetadata: { contentType: type },
+    customMetadata: { name: downloadName || name },
+  });
+  return json(mediaItem(stored), 201);
+}
+
+async function serveMedia(request, path, bucket) {
+  const name = mediaNameFromPath(path);
+  const head = request.method === "HEAD";
+  if (!name) return new Response(null, { status: 404 });
+  const key = mediaPrefix + name;
+  const object = head ? await bucket.head(key) : await bucket.get(key);
+  if (!object) return new Response(null, { status: 404 });
+  return new Response(head ? null : object.body, {
+    headers: {
+      "Content-Type": imageType(name),
+      "Content-Length": String(object.size),
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
       const canManage = await ownerIsSignedIn(request, env);
+      if (url.pathname === "/api/media") return await mediaLibrary(request, url, env.MEDIA, canManage);
       if (url.pathname === "/api/settings") return await settingsRoute(request, env, canManage, url.origin);
       if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
+      if (url.pathname.startsWith(mediaRoute)) return await serveMedia(request, url.pathname, env.MEDIA);
       if (Object.hasOwn(files, url.pathname)) {
         const [body, type] = files[url.pathname];
         return new Response(request.method === "HEAD" ? null : body, {
@@ -302,6 +431,7 @@ export default {
       const { settings } = await loadSettings(env.BUCKET);
       if (url.pathname === "/site-logo.webp") {
         if (!settings.logo) return new Response(null, { status: 404 });
+        if (mediaNameFromPath(settings.logo)) return Response.redirect(new URL(settings.logo, url), 302);
         return new Response(request.method === "HEAD" ? null : decodeBase64(settings.logo.slice(imagePrefix.length)), {
           headers: { "Content-Type": "image/webp", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
         });
@@ -311,7 +441,7 @@ export default {
       });
     } catch (error) {
       console.error("SemtaComTr request failed", url.pathname, error);
-      return url.pathname === "/api/settings"
+      return url.pathname === "/api/settings" || url.pathname === "/api/media"
         ? json({ error: "Ayarlar şu anda kaydedilemiyor veya yüklenemiyor." }, 503)
         : new Response("Sayfa şu anda yüklenemiyor.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }

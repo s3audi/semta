@@ -11,11 +11,18 @@ const saveButton = document.querySelector("#admin-save");
 const importFile = document.querySelector("#json-file");
 const logoFile = document.querySelector("#logo-file");
 const imagePrefix = "data:image/webp;base64,";
+const mediaDialog = document.querySelector("#media-dialog");
+const mediaGrid = document.querySelector("#media-grid");
+const mediaStatus = document.querySelector("#media-status");
+const mediaMore = document.querySelector("#media-more");
+const mediaUpload = document.querySelector("#media-upload");
+const mediaUploadOpen = document.querySelector("#media-upload-open");
+let gallery;
 const fields = [
   { key: "title", label: "Proje adı", limit: 100 },
   { key: "category", label: "Kategori", limit: 55 },
   { key: "description", label: "Proje yazısı", control: "textarea", limit: 2000 },
-  { key: "imageUrl", label: "Görsel URL’si", type: "url", limit: 2048 },
+  { key: "imageUrl", label: "Görsel URL’si", type: "image", limit: 2048 },
   { key: "textUrl", label: "Metin URL’si", type: "url", limit: 2048 },
   { key: "url", label: "Proje sayfası bağlantısı", type: "url", limit: 2048 },
 ];
@@ -65,12 +72,21 @@ function addReference(project = {}) {
     const input = document.createElement(field.control ?? "input");
     input.name = field.key;
     input.maxLength = field.limit;
-    input.required = field.type !== "url";
-    if (field.type) input.type = field.type;
+    input.required = field.type !== "url" && field.type !== "image";
+    if (field.type === "url") input.type = "url";
+    if (field.type === "image") input.inputMode = "url";
     if (field.control === "textarea") input.rows = 3;
     input.value = project[field.key] ?? "";
     label.append(input);
     item.append(label);
+    if (field.key === "imageUrl") {
+      const chooseImage = document.createElement("button");
+      chooseImage.type = "button";
+      chooseImage.className = "admin-secondary media-picker";
+      chooseImage.textContent = "R2’den proje görseli seç";
+      chooseImage.addEventListener("click", () => openMedia((image) => { input.value = image.url; }));
+      item.append(chooseImage);
+    }
     if (field.key === "textUrl") {
       const fetchText = document.createElement("button");
       fetchText.type = "button";
@@ -158,6 +174,129 @@ async function pullProjectText(item, button) {
     button.disabled = false;
   }
 }
+
+function isMediaPath(value) {
+  return typeof value === "string" && /^\/medya\/[^/?#]+\.(?:jpe?g|png|webp)$/i.test(value);
+}
+
+async function mediaRequest(params = {}, options) {
+  const query = new URLSearchParams(params).toString();
+  const response = await fetch(query ? `/api/media?${query}` : "/api/media", options);
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    throw new Error("Fotoğraf arşivi açılamadı. Yönetim oturumunuzu kontrol edin.");
+  }
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error);
+  return payload;
+}
+
+function setMediaStatus(message, error = false) {
+  mediaStatus.textContent = message;
+  mediaStatus.classList.toggle("error", error);
+}
+
+function addMediaTile(image, session, first = false) {
+  if (!isMediaPath(image.url) || session.urls.has(image.url)) return;
+  session.urls.add(image.url);
+  const tile = document.createElement("article");
+  tile.className = "media-tile";
+  const picture = new Image();
+  picture.src = image.url;
+  picture.alt = "";
+  picture.loading = "lazy";
+  picture.decoding = "async";
+  const title = document.createElement("p");
+  title.textContent = image.name;
+  const action = document.createElement("button");
+  action.type = "button";
+  action.className = "admin-secondary";
+  action.textContent = session.choose ? "Bu fotoğrafı seç" : "Adresi kopyala";
+  action.setAttribute("aria-label", `${image.name}: ${action.textContent}`);
+  action.addEventListener("click", async () => {
+    if (session.choose) {
+      session.choose(image);
+      mediaDialog.close();
+      announce("Fotoğraf seçildi. Sitede kullanmak için değişiklikleri kaydedin.");
+      return;
+    }
+    const address = new URL(image.url, window.location.origin).href;
+    try {
+      await navigator.clipboard.writeText(address);
+      setMediaStatus("Fotoğraf adresi kopyalandı.");
+    } catch {
+      setMediaStatus(address);
+    }
+  });
+  tile.append(picture, title, action);
+  if (first) mediaGrid.prepend(tile);
+  else mediaGrid.append(tile);
+}
+
+async function loadMedia(session) {
+  mediaMore.disabled = true;
+  setMediaStatus("Fotoğraflar yükleniyor…");
+  try {
+    const result = await mediaRequest(session.cursor ? { cursor: session.cursor } : {});
+    if (gallery !== session) return;
+    result.items.forEach((item) => addMediaTile(item, session));
+    session.cursor = result.cursor;
+    mediaMore.hidden = !result.cursor;
+    setMediaStatus(session.urls.size || result.cursor ? "" : "Henüz fotoğraf yok. Yeni bir fotoğraf yükleyebilirsiniz.");
+  } catch (error) {
+    if (gallery === session) setMediaStatus(error.message, true);
+  } finally {
+    if (gallery === session) mediaMore.disabled = false;
+  }
+}
+
+function openMedia(choose = null) {
+  if (mediaDialog.open) return;
+  gallery = { choose, cursor: null, urls: new Set() };
+  mediaGrid.replaceChildren();
+  mediaMore.hidden = true;
+  mediaDialog.showModal();
+  loadMedia(gallery);
+}
+
+document.querySelector("#media-open").addEventListener("click", () => openMedia());
+document.querySelector("#media-close").addEventListener("click", () => mediaDialog.close());
+mediaDialog.addEventListener("close", () => { if (!mediaDialog.open) gallery = null; });
+mediaMore.addEventListener("click", () => { if (gallery) loadMedia(gallery); });
+mediaUploadOpen.addEventListener("click", () => mediaUpload.click());
+mediaUpload.addEventListener("change", async () => {
+  const [file] = mediaUpload.files;
+  const session = gallery;
+  mediaUpload.value = "";
+  if (!file || !session) return;
+  if (file.size > 8_000_000) {
+    setMediaStatus("Görsel en fazla 8 MB olabilir.", true);
+    return;
+  }
+  mediaUploadOpen.disabled = true;
+  setMediaStatus("Fotoğraf R2’ye yükleniyor…");
+  try {
+    const image = await mediaRequest({ name: file.name }, {
+      method: "POST",
+      headers: { "Content-Type": file.type || "application/octet-stream" },
+      body: file,
+    });
+    if (gallery !== session) return;
+    addMediaTile(image, session, true);
+    setMediaStatus("Fotoğraf arşive eklendi.");
+  } catch (error) {
+    if (gallery === session) setMediaStatus(error.message, true);
+  } finally {
+    mediaUploadOpen.disabled = false;
+  }
+});
+
+document.querySelector("#logo-media").addEventListener("click", () => openMedia((image) => {
+  draftLogo = image.url;
+  showLogo(logoPreview, draftLogo);
+}));
+document.querySelector("#hero-media").addEventListener("click", () => openMedia((image) => {
+  document.querySelector('[data-section="HERO_IMAGE_URL"]').value = image.url;
+}));
 
 function fill(settings) {
   draftLogo = settings.logo;
@@ -249,7 +388,7 @@ document.querySelector("#reference-add").addEventListener("click", () => {
 
 function isImport(data) {
   if (!data || data.version !== 1 || !Array.isArray(data.references) || data.references.length > 100) return false;
-  if (data.logo !== null && (typeof data.logo !== "string" || !data.logo.startsWith(imagePrefix) || data.logo.length > 600_000)) return false;
+  if (data.logo !== null && !isMediaPath(data.logo) && (typeof data.logo !== "string" || !data.logo.startsWith(imagePrefix) || data.logo.length > 600_000)) return false;
   if (data.sections !== undefined) {
     if (!data.sections || typeof data.sections !== "object" || Array.isArray(data.sections)) return false;
     if (sectionInputs.some((input) => {
@@ -259,7 +398,7 @@ function isImport(data) {
     })) return false;
   }
   return data.references.every((project) => project && fields.every(({ key, type, limit }) =>
-    (type === "url" && project[key] == null) || (typeof project[key] === "string" && project[key].length <= limit),
+    ((type === "url" || type === "image") && project[key] == null) || (typeof project[key] === "string" && project[key].length <= limit),
   ));
 }
 
@@ -311,7 +450,8 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify({ revision: current.revision, settings: draft() }),
     });
     fill(current.settings);
-    showLogo(siteBrand, current.settings.logo ? `/site-logo.webp?rev=${current.revision}` : null);
+    const logo = current.settings.logo;
+    showLogo(siteBrand, isMediaPath(logo) ? logo : logo ? `/site-logo.webp?rev=${current.revision}` : null);
     saved = true;
     announce("Değişiklikler kaydedildi.");
   } catch (error) {

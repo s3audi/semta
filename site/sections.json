@@ -18,7 +18,9 @@
       {"key":"HERO_LABEL","label":"Başlık üstü yazı","max":80,"value":"1972’den bu yana"},
       {"key":"HERO_TITLE","label":"Ana başlık","max":120,"value":"Büyük projeler için elektrik altyapısı"},
       {"key":"HERO_SUMMARY","label":"Giriş açıklaması","max":450,"type":"textarea","value":"Konut, sanayi ve kamu yapılarında elektrik taahhüt, projelendirme ve otomasyon uygulamaları."},
-      {"key":"HERO_ACTION","label":"Proje düğmesi yazısı","max":80,"value":"Projelerimizi inceleyin"}
+      {"key":"HERO_ACTION","label":"Proje düğmesi yazısı","max":80,"value":"Projelerimizi inceleyin"},
+      {"key":"HERO_IMAGE_URL","label":"Kapak görseli adresi (isteğe bağlı)","type":"image","max":2048,"optional":true,"value":""},
+      {"key":"HERO_IMAGE_CAPTION","label":"Özel kapak görseli açıklaması","max":140,"optional":true,"value":""}
     ]
   },
   {

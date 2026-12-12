@@ -10,6 +10,7 @@
         <div id="logo-preview" class="logo-preview"></div>
         <label for="logo-file">Logo dosyası</label>
         <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg">
+        <button type="button" class="admin-secondary" id="logo-media">R2’den logo seç</button>
         <button type="button" class="admin-secondary" id="logo-reset">Varsayılan logoya dön</button>
       </fieldset>
     </details>
@@ -22,6 +23,7 @@
       </fieldset>
     </details>
     <div class="admin-actions">
+      <button type="button" class="admin-secondary" id="media-open">R2 fotoğraf arşivi</button>
       <button type="button" class="admin-secondary" id="json-import">JSON içe aktar</button>
       <input type="file" id="json-file" accept=".json,application/json" hidden>
       <button type="button" class="admin-secondary" id="json-export">JSON dışa aktar</button>
@@ -30,4 +32,18 @@
   </form>
   <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
 </dialog>
-<script type="module" src="/admin-v6.js"></script>
+<dialog id="media-dialog" class="admin media-dialog" aria-labelledby="media-title">
+  <header class="admin-heading">
+    <h2 id="media-title">R2 fotoğraf arşivi</h2>
+    <button type="button" class="admin-secondary" id="media-close">Kapat</button>
+  </header>
+  <div class="media-toolbar">
+    <p>semtasoft / Semta</p>
+    <button type="button" class="admin-secondary" id="media-upload-open">Yeni fotoğraf yükle</button>
+    <input type="file" hidden id="media-upload" accept="image/jpeg,image/png,image/webp">
+  </div>
+  <p id="media-status" class="admin-status" role="status" aria-live="polite"></p>
+  <div id="media-grid" class="media-grid"></div>
+  <button type="button" class="admin-secondary" id="media-more" hidden>Daha fazla göster</button>
+</dialog>
+<script type="module" src="/admin-v7.js"></script>
