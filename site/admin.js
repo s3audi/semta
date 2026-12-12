@@ -194,12 +194,6 @@ async function openAdmin() {
 
 document.querySelector("#admin-open").addEventListener("click", openAdmin);
 document.querySelector("#admin-close").addEventListener("click", () => dialog.close());
-document.addEventListener("keydown", (event) => {
-  if (event.repeat || !event.ctrlKey || !event.altKey || !event.shiftKey || event.metaKey) return;
-  if (event.code !== "KeyE" && event.key.toLowerCase() !== "e") return;
-  event.preventDefault();
-  openAdmin();
-});
 
 function imageAsWebP(file) {
   if (file.size > 8_000_000) throw new Error("Logo dosyası en fazla 8 MB olabilir.");

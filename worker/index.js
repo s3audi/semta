@@ -8,6 +8,8 @@ const files = {
   "/admin.js": [assets.client, "text/javascript; charset=utf-8"],
   "/styles-v3.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
 };
@@ -61,7 +63,7 @@ function handlePage(path, settings, canManage) {
   const footer = render(assets.footer, {
     ADMIN_BUTTON: canManage
       ? '<button type="button" class="admin-launch" id="admin-open" aria-keyshortcuts="Control+Alt+Shift+E">Yönetim</button>'
-      : '<a class="admin-launch" href="/yonetim">Yönetim</a>',
+      : '<a class="admin-launch" id="admin-open" href="/yonetim" aria-keyshortcuts="Control+Alt+Shift+E">Yönetim</a>',
   });
   const admin = path === "/yonetim" ? assets.admin.replace("<dialog ", "<dialog data-auto-open ") : assets.admin;
   return render(isReferences ? assets.references : assets.home, {

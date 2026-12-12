@@ -11,6 +11,7 @@ const files = [
   ["defaults", "references.json", "json"],
   ["css", "styles.css"],
   ["client", "admin.js"],
+  ["shortcut", "admin-shortcut.js"],
   ["hero", "istanbul-finans-merkezi.webp", "base64"],
   ["favicon", "favicon.png", "base64"],
 ];
