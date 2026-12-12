@@ -10,15 +10,15 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles-v7.css">
+  <link rel="stylesheet" href="/styles-v8.css">
 </head>
-<body class="references-page">
+<body class="references-page" style="{{LOGO_SIZES}}">
   <a class="skip" href="#icerik">İçeriğe geç</a>
   {{HEADER}}
   <main id="icerik">
     <section class="hero references-hero" aria-labelledby="referans-baslik">
       <figure class="hero-photo">
-        <img src="/istanbul-finans-merkezi.webp" alt="İstanbul Finans Merkezi kulelerinin akşam görünümü" width="1680" height="1258" fetchpriority="high">
+        <img src="/medya/istanbul-finans-merkezi.webp" alt="İstanbul Finans Merkezi kulelerinin akşam görünümü" width="1680" height="1258" fetchpriority="high">
         <figcaption>İstanbul Finans Merkezi</figcaption>
       </figure>
       <div class="wrap hero-inner">
@@ -30,12 +30,18 @@
     </section>
     <section class="section work" aria-label="Seçili projeler">
       <div class="wrap">
-        <div class="project-grid">{{PROJECTS}}</div>
-        <a class="text-link archive" href="https://semta.com.tr/referanslarimiz-semta-elektrik-maslak1453-trios-emlakkonut/">Proje arşivini inceleyin</a>
+        <div class="references-catalog">{{PROJECTS}}</div>
+        <p class="catalog-credits">Görseller:
+        <a href="https://commons.wikimedia.org/wiki/File:Istanbul_Financial_Center_and_the_skyline_of_the_Atasehir_district_on_the_Asian_side_of_Istanbul.jpg">İFM detayı · Itidal</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, kırpıldı),
+        <a href="https://www.emlakkonut.com.tr/en-US/maslak-1453-i%CC%87stanbul-en">Maslak detayı · Emlak Konut</a>,
+        <a href="https://www.istanbultimes.com.tr/ikitelli-osbnin-prestij-projesi-trios-2023-goz-kamastiriyor">Trios detayı · İstanbul Times</a>.
+      </p>
+      <a class="text-link archive" href="https://www.semtaelektrik.com/referanslar">Semta Elektrik kaynak listesi</a>
       </div>
     </section>
   </main>
   {{FOOTER}}
   {{ADMIN}}
+  {{PAGE_SCRIPT}}
 </body>
 </html>

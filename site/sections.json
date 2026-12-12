@@ -12,6 +12,14 @@
     ]
   },
   {
+    "title": "Logo boyutları",
+    "area": "header",
+    "fields": [
+      {"key":"LOGO_DESKTOP_HEIGHT","label":"Masaüstü logo yüksekliği (piksel)","type":"number","min":24,"max":120,"value":"48"},
+      {"key":"LOGO_MOBILE_HEIGHT","label":"Mobil logo yüksekliği (piksel)","type":"number","min":20,"max":88,"value":"37"}
+    ]
+  },
+  {
     "title": "Ana sayfa giriş alanı",
     "area": "hero",
     "fields": [
@@ -20,7 +28,13 @@
       {"key":"HERO_SUMMARY","label":"Giriş açıklaması","max":450,"type":"textarea","value":"Konut, sanayi ve kamu yapılarında elektrik taahhüt, projelendirme ve otomasyon uygulamaları."},
       {"key":"HERO_ACTION","label":"Proje düğmesi yazısı","max":80,"value":"Projelerimizi inceleyin"},
       {"key":"HERO_IMAGE_URL","label":"Kapak görseli adresi (isteğe bağlı)","type":"image","max":2048,"optional":true,"value":""},
-      {"key":"HERO_IMAGE_CAPTION","label":"Özel kapak görseli açıklaması","max":140,"optional":true,"value":""}
+      {"key":"HERO_IMAGE_CAPTION","label":"Özel kapak görseli açıklaması","max":140,"optional":true,"value":""},
+      {"key":"HERO_IMAGE_2","label":"2. slayt görseli","type":"image","max":2048,"optional":true,"value":"/medya/maslak-1453.webp"},
+      {"key":"HERO_CAPTION_2","label":"2. slayt açıklaması","max":140,"optional":true,"value":"Maslak 1453"},
+      {"key":"HERO_IMAGE_3","label":"3. slayt görseli","type":"image","max":2048,"optional":true,"value":"/medya/trios-2023.webp"},
+      {"key":"HERO_CAPTION_3","label":"3. slayt açıklaması","max":140,"optional":true,"value":"Trios 2023"},
+      {"key":"HERO_IMAGE_4","label":"4. slayt görseli","type":"image","max":2048,"optional":true,"value":"/medya/regnum-astrum-towers.webp"},
+      {"key":"HERO_CAPTION_4","label":"4. slayt açıklaması","max":140,"optional":true,"value":"Regnum Astrum Towers"}
     ]
   },
   {

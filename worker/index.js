@@ -12,7 +12,7 @@ const mediaTypes = {
 const defaultLogo = '<span class="mark" aria-hidden="true"></span><span class="brand-name">SEMTA<small>ELEKTRİK İNŞAAT</small></span>';
 const sectionFields = assets.sectionGroups.flatMap((group) => group.fields);
 const sectionDefaults = Object.fromEntries(sectionFields.map(({ key, value }) => [key, value]));
-const defaultSettings = { version: 1, logo: null, references: assets.defaults, sections: sectionDefaults };
+const defaultSettings = { version: 1, referenceCatalog: 1, logo: null, references: assets.defaults, sections: sectionDefaults };
 const imagePrefix = "data:image/webp;base64,";
 const files = {
   "/styles.css": [assets.css, "text/css; charset=utf-8"],
@@ -21,11 +21,14 @@ const files = {
   "/styles-v5.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v6.css": [assets.css, "text/css; charset=utf-8"],
   "/styles-v7.css": [assets.css, "text/css; charset=utf-8"],
+  "/styles-v8.css": [assets.css, "text/css; charset=utf-8"],
   "/admin-v3.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v4.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v5.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v6.js": [assets.client, "text/javascript; charset=utf-8"],
   "/admin-v7.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/admin-v8.js": [assets.client, "text/javascript; charset=utf-8"],
+  "/hero-slides.js": [assets.heroScript, "text/javascript; charset=utf-8"],
   "/admin-shortcut.js": [assets.shortcut, "text/javascript; charset=utf-8"],
   "/favicon.png": [decodeBase64(assets.favicon), "image/png"],
   "/istanbul-finans-merkezi.webp": [decodeBase64(assets.hero), "image/webp"],
@@ -46,27 +49,60 @@ function render(template, values) {
 
 function renderProject(project, featured) {
   const title = escapeHtml(project.title);
-  const image = project.imageUrl
-    ? `<img class="project-image" src="${escapeHtml(project.imageUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
-    : "";
-  const content = `<p class="project-type">${escapeHtml(project.category)}</p>
-    <h2>${title}</h2>
+  const details = `<p class="project-type">${escapeHtml(project.category)}</p>
+    <h3>${title}</h3>
     <p class="project-description">${escapeHtml(project.description)}</p>`;
   const link = project.url
     ? `<a class="text-link" href="${escapeHtml(project.url)}" aria-label="${title} proje yazısını okuyun">Proje yazısını okuyun</a>`
     : "";
-  if (featured) {
-    const fallback = !image && project.title === assets.defaults[0].title ? " project-feature-default" : "";
-    return `<article class="project-feature${fallback}">${image}<div class="project-copy">${content}${link}</div></article>`;
-  }
-  return `<article class="${image ? "project-with-image" : ""}">${image}<div class="project-copy">${content}${link}</div></article>`;
+  const year = project.year ? `<span class="project-year">${escapeHtml(project.year)}</span>` : "";
+  if (!featured) return `<li class="catalog-row">${year}<div>${details}${link}</div></li>`;
+
+  const image = project.imageUrl ? `<img src="${escapeHtml(project.imageUrl)}" alt="" decoding="async" referrerpolicy="no-referrer">` : "";
+  const hover = project.hoverImageUrl ? `<img class="rollover-image" src="${escapeHtml(project.hoverImageUrl)}" alt="" decoding="async" referrerpolicy="no-referrer">` : "";
+  const picture = hover
+    ? `<div class="reference-picture"><button type="button" class="reference-image-toggle" data-rollover aria-pressed="false" aria-label="${title} için ikinci görseli göster">${image}${hover}<span>İkinci görsel</span></button></div>`
+    : `<div class="reference-picture">${image}</div>`;
+  return `<article class="reference-card">${picture}<div class="reference-card-copy">${year}${details}${link}</div></article>`;
 }
 
 function renderProjects(references) {
-  const [first, ...rest] = references;
-  if (!first) return "<p>Henüz referans eklenmedi.</p>";
-  return renderProject(first, true) +
-    (rest.length ? `<div class="project-list">${rest.map((project) => renderProject(project, false)).join("")}</div>` : "");
+  if (!references.length) return "<p>Henüz referans eklenmedi.</p>";
+  const featured = references.slice(0, 3);
+  const rest = references.slice(3);
+  return `<div class="featured-references">${featured.map((project) => renderProject(project, true)).join("")}</div>` +
+    (rest.length ? `<section class="catalog-list" aria-labelledby="catalog-title"><h2 id="catalog-title">Diğer referanslar</h2><ul>${rest.map((project) => renderProject(project, false)).join("")}</ul></section>` : "");
+}
+
+function getSlides(sections) {
+  const slides = [{
+    src: sections.HERO_IMAGE_URL || "/medya/istanbul-finans-merkezi.webp",
+    caption: sections.HERO_IMAGE_URL ? sections.HERO_IMAGE_CAPTION : "İstanbul Finans Merkezi",
+  }];
+  for (const number of [2, 3, 4]) {
+    const src = sections[`HERO_IMAGE_${number}`];
+    if (src) slides.push({ src, caption: sections[`HERO_CAPTION_${number}`] });
+  }
+  return slides;
+}
+
+function renderSlides(slides) {
+  return slides.map(({ src, caption }, index) => {
+    const lazy = index ? ' loading="lazy"' : ' fetchpriority="high"';
+    const label = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : "";
+    return `<figure class="hero-photo" data-slide${index ? " hidden" : ""}><img src="${escapeHtml(src)}" alt=""${lazy} referrerpolicy="no-referrer">${label}</figure>`;
+  }).join("");
+}
+
+function renderSlideControls(slides) {
+  if (slides.length < 2) return "";
+  const dots = slides.map(({ caption }, index) =>
+    `<button type="button" class="slide-dot" data-slide-to="${index}" aria-label="${index + 1}. görsel${caption ? `: ${escapeHtml(caption)}` : ""}"${index ? "" : ' aria-current="true"'}></button>`,
+  ).join("");
+  return `<div class="wrap slideshow-control-wrap"><div class="slideshow-controls" role="group" aria-label="Kapak görselleri">
+    <button type="button" data-slide-prev aria-label="Önceki görsel">‹</button>${dots}<button type="button" data-slide-next aria-label="Sonraki görsel">›</button>
+    <button type="button" data-slide-play aria-label="Slayt gösterisini duraklat" aria-pressed="false">Ⅱ</button>
+  </div><p class="visually-hidden" data-slide-status role="status"></p></div>`;
 }
 
 function sectionThumbnail(area) {
@@ -80,13 +116,14 @@ function sectionThumbnail(area) {
 
 function renderSectionFields() {
   return assets.sectionGroups.map(({ title, area, fields }, index) => {
-    const controls = fields.map(({ key, label, type, max, optional }) => {
+    const controls = fields.map(({ key, label, type, min, max, optional }) => {
       if (type === "checkbox") {
         return `<label class="admin-toggle"><input data-section="${key}" type="checkbox"> ${escapeHtml(label)}</label>`;
       }
-      const attributes = `data-section="${key}" maxlength="${max}"${optional ? "" : " required"}`;
+      const limit = type === "number" ? `min="${min}" max="${max}" step="1"` : `maxlength="${max}"`;
+      const attributes = `data-section="${key}" data-max="${max}" ${limit}${optional ? "" : " required"}`;
       if (type === "image") {
-        return `<label>${escapeHtml(label)}<input ${attributes} type="text" inputmode="url"></label><button type="button" class="admin-secondary media-picker" id="hero-media">R2’den kapak görseli seç</button>`;
+        return `<label>${escapeHtml(label)}<input ${attributes} type="text" inputmode="url"></label><button type="button" class="admin-secondary media-picker" data-pick-section="${key}">R2’den görsel seç</button>`;
       }
       return `<label>${escapeHtml(label)}${type === "textarea"
         ? `<textarea ${attributes} rows="3"></textarea>`
@@ -105,6 +142,9 @@ function handlePage(path, settings, canManage) {
     REFERENCES_CURRENT: isReferences ? 'aria-current="page"' : "",
   });
   const { sections } = settings;
+  const slides = isReferences ? [] : getSlides(sections);
+  const desktopLogo = logoHeight(sections.LOGO_DESKTOP_HEIGHT, 24, 120, 48);
+  const mobileLogo = logoHeight(sections.LOGO_MOBILE_HEIGHT, 20, 88, 37);
   const copy = Object.fromEntries(sectionFields.filter(({ type }) => type !== "checkbox").map(({ key }) => [key, escapeHtml(sections[key]).replace(/\r?\n/g, "<br>")]));
   const footer = render(assets.footer, {
     FOOTER_TEXT: copy.FOOTER_TEXT,
@@ -123,11 +163,10 @@ function handlePage(path, settings, canManage) {
   const admin = path === "/yonetim" ? assets.admin.replace("<dialog ", "<dialog data-auto-open ") : assets.admin;
   return render(isReferences ? assets.references : assets.home, {
     ...copy,
-    HERO_SRC: sections.HERO_IMAGE_URL ? escapeHtml(sections.HERO_IMAGE_URL) : "/istanbul-finans-merkezi.webp",
-    HERO_ALT: sections.HERO_IMAGE_URL ? escapeHtml(sections.HERO_IMAGE_CAPTION) : "İstanbul Finans Merkezi kulelerinin akşam görünümü",
-    HERO_CAPTION: sections.HERO_IMAGE_URL
-      ? copy.HERO_IMAGE_CAPTION ? `<figcaption>${copy.HERO_IMAGE_CAPTION}</figcaption>` : ""
-      : "<figcaption>İstanbul Finans Merkezi</figcaption>",
+    LOGO_SIZES: `--logo-desktop:${desktopLogo}px;--logo-mobile:${mobileLogo}px`,
+    HERO_SLIDES: renderSlides(slides),
+    HERO_CONTROLS: renderSlideControls(slides),
+    PAGE_SCRIPT: isReferences || slides.length > 1 ? '<script type="module" src="/hero-slides.js"></script>' : "",
     CONTACT_EMAIL_HREF: sections.CONTACT_EMAIL.split("@").map(encodeURIComponent).join("@"),
     CONTACT_TEL_HREF: sections.CONTACT_PHONE.replace(/[^+0-9]/g, ""),
     HEADER: header,
@@ -174,7 +213,11 @@ async function loadSettings(bucket) {
   const object = await bucket.get(settingsKey);
   if (!object) return { revision: null, settings: defaultSettings };
   const saved = await object.json();
-  return { revision: object.etag, settings: { ...saved, sections: { ...sectionDefaults, ...saved.sections } } };
+  return { revision: object.etag, settings: {
+    ...saved,
+    references: saved.referenceCatalog === 1 ? saved.references : mergeCatalog(saved.references ?? []),
+    sections: { ...sectionDefaults, ...saved.sections },
+  } };
 }
 
 function validateLogo(logo) {
@@ -231,16 +274,55 @@ function validateImageUrl(value, label) {
   return mediaNameFromPath(value) ? value : validateUrl(value, label);
 }
 
+function titleKey(title) {
+  return title.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/ı/g, "i")
+    .replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function mergeCatalog(existing) {
+  const sourceByTitle = new Map(assets.defaults.map((project) => [titleKey(project.title), project]));
+  const updated = existing.map((project) => {
+    const key = titleKey(project.title);
+    const base = sourceByTitle.get(key);
+    if (!base) return project;
+    const oldArticle = "https://semta.com.tr/istanbul-finans-merkezi-t-c-merkez-bankasi/";
+    return { ...base, ...project,
+      ...(project.url === oldArticle ? { url: base.url } : {}),
+      year: project.year || base.year,
+      imageUrl: project.imageUrl || base.imageUrl || "",
+      hoverImageUrl: project.hoverImageUrl || base.hoverImageUrl || "",
+    };
+  });
+  const [one, two, three, ...rest] = updated;
+  const lead = [one, two, three].filter(Boolean);
+  const leadKeys = new Set(lead.map((project) => titleKey(project.title)));
+  const restByTitle = new Map(rest.map((project) => [titleKey(project.title), project]));
+  const source = assets.defaults.filter((project) => !leadKeys.has(titleKey(project.title)))
+    .map((project) => restByTitle.get(titleKey(project.title)) ?? project);
+  const custom = rest.filter((project) => !sourceByTitle.has(titleKey(project.title)));
+  return [...lead, ...source, ...custom];
+}
+
+function logoHeight(value, min, max, fallback) {
+  const height = typeof value === "string" && /^\d{1,3}$/.test(value) ? Number(value) : fallback;
+  return Number.isInteger(height) && height >= min && height <= max ? height : fallback;
+}
+
 function validateSections(input, fallback) {
   if (input === undefined) return fallback;
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Site metinlerinin biçimi geçersiz.");
-  const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, max, type }) => {
+  const sections = Object.fromEntries(sectionFields.map(({ key, optional, label, min, max, type }) => {
     const value = Object.hasOwn(input, key) ? input[key] : fallback[key];
     if (type === "checkbox") {
       if (typeof value !== "boolean") throw new Error(`${label} alanı açık veya kapalı olmalıdır.`);
       return [key, value];
     }
     if (optional && typeof value === "string" && !value.trim()) return [key, ""];
+    if (type === "number") {
+      const number = logoHeight(value, min, max, null);
+      if (number === null) throw new Error(`${label} için ${min}–${max} arasında tam sayı girin.`);
+      return [key, String(number)];
+    }
     const text = textField(value, max, label);
     if (type === "url") return [key, validateUrl(text, label)];
     if (type === "image") return [key, validateImageUrl(text, label)];
@@ -259,8 +341,8 @@ function validateSections(input, fallback) {
 }
 
 function validateSettings(input, currentSections) {
-  if (!input || input.version !== 1 || !Array.isArray(input.references) || input.references.length > 100) {
-    throw new Error("Sürüm 1 biçiminde ve en fazla 100 referans içeren bir JSON dosyası kullanın.");
+  if (!input || input.version !== 1 || !Array.isArray(input.references) || input.references.length > 150) {
+    throw new Error("Sürüm 1 biçiminde ve en fazla 150 referans içeren bir JSON dosyası kullanın.");
   }
   const references = input.references.map((project, index) => {
     if (!project || typeof project !== "object") throw new Error("Referans biçimi geçersiz.");
@@ -268,13 +350,15 @@ function validateSettings(input, currentSections) {
     return {
       title: textField(project.title, 100, `${label} başlığı`),
       category: textField(project.category, 55, `${label} kategorisi`),
+      year: project.year ? textField(project.year, 24, `${label} dönemi`) : "",
       description: textField(project.description, 2000, `${label} açıklaması`),
       url: validateUrl(project.url ?? "", `${label} proje bağlantısı`),
       imageUrl: validateImageUrl(project.imageUrl ?? "", `${label} görsel URL’si`),
+      hoverImageUrl: validateImageUrl(project.hoverImageUrl ?? "", `${label} ikinci görsel URL’si`),
       textUrl: validateUrl(project.textUrl ?? "", `${label} metin URL’si`),
     };
   });
-  return { version: 1, logo: validateLogo(input.logo), references, sections: validateSections(input.sections, currentSections) };
+  return { version: 1, referenceCatalog: 1, logo: validateLogo(input.logo), references, sections: validateSections(input.sections, currentSections) };
 }
 
 async function readJson(request) {
@@ -349,10 +433,15 @@ async function mediaLibrary(request, url, bucket, canManage) {
       cursor,
       include: ["customMetadata"],
     });
-    return json({
-      items: results.objects.filter((object) => imageType(object.key.slice(mediaPrefix.length))).map(mediaItem),
-      cursor: results.truncated ? results.cursor : null,
-    });
+    const items = results.objects.filter((object) => imageType(object.key.slice(mediaPrefix.length))).map(mediaItem);
+    if (!cursor) {
+      const listed = new Set(items.map((item) => item.url));
+      for (const name of Object.keys(assets.seededMedia)) {
+        const url = mediaUrl(name);
+        if (!listed.has(url)) items.push({ name, url });
+      }
+    }
+    return json({ items, cursor: results.truncated ? results.cursor : null });
   }
   if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor." }, 405);
   if (request.headers.get("Origin") !== url.origin) return json({ error: "İstek doğrulanamadı." }, 403);
@@ -392,17 +481,30 @@ async function mediaLibrary(request, url, bucket, canManage) {
   return json(mediaItem(stored), 201);
 }
 
-async function serveMedia(request, path, bucket) {
+async function storeSeedImage(bucket, name, contents) {
+  await bucket.put(mediaPrefix + name, contents, {
+    onlyIf: new Headers({ "If-None-Match": "*" }),
+    httpMetadata: { contentType: "image/webp" },
+  });
+}
+
+async function serveMedia(request, path, bucket, ctx) {
   const name = mediaNameFromPath(path);
   const head = request.method === "HEAD";
   if (!name) return new Response(null, { status: 404 });
   const key = mediaPrefix + name;
   const object = head ? await bucket.head(key) : await bucket.get(key);
-  if (!object) return new Response(null, { status: 404 });
-  return new Response(head ? null : object.body, {
+  if (!object && !Object.hasOwn(assets.seededMedia, name)) return new Response(null, { status: 404 });
+  const bundled = object ? null : decodeBase64(assets.seededMedia[name]);
+  if (bundled) {
+    const write = storeSeedImage(bucket, name, bundled).catch((error) => console.error("R2 image seed failed", name, error));
+    if (ctx) ctx.waitUntil(write);
+    else await write;
+  }
+  return new Response(head ? null : object?.body ?? bundled, {
     headers: {
       "Content-Type": imageType(name),
-      "Content-Length": String(object.size),
+      "Content-Length": String(object?.size ?? bundled.byteLength),
       "Cache-Control": "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
     },
@@ -410,14 +512,14 @@ async function serveMedia(request, path, bucket) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
       const canManage = await ownerIsSignedIn(request, env);
       if (url.pathname === "/api/media") return await mediaLibrary(request, url, env.MEDIA, canManage);
       if (url.pathname === "/api/settings") return await settingsRoute(request, env, canManage, url.origin);
       if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
-      if (url.pathname.startsWith(mediaRoute)) return await serveMedia(request, url.pathname, env.MEDIA);
+      if (url.pathname.startsWith(mediaRoute)) return await serveMedia(request, url.pathname, env.MEDIA, ctx);
       if (Object.hasOwn(files, url.pathname)) {
         const [body, type] = files[url.pathname];
         return new Response(request.method === "HEAD" ? null : body, {

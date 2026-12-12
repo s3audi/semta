@@ -11,17 +11,14 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles-v7.css">
+  <link rel="stylesheet" href="/styles-v8.css">
 </head>
-<body class="home-page">
+<body class="home-page" style="{{LOGO_SIZES}}">
   <a class="skip" href="#icerik">İçeriğe geç</a>
   {{HEADER}}
   <main id="icerik">
     <section class="hero" id="baslangic" aria-labelledby="ana-baslik">
-      <figure class="hero-photo">
-        <img src="{{HERO_SRC}}" alt="{{HERO_ALT}}" fetchpriority="high">
-        {{HERO_CAPTION}}
-      </figure>
+      {{HERO_SLIDES}}
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="label"><span></span>{{HERO_LABEL}}</p>
@@ -30,6 +27,7 @@
           <a class="button button-primary" href="/referanslar">{{HERO_ACTION}}</a>
         </div>
       </div>
+      {{HERO_CONTROLS}}
     </section>
 
     <section class="section expertise" id="uzmanlik" aria-labelledby="uzmanlik-baslik">
@@ -82,5 +80,6 @@
   </main>
   {{FOOTER}}
   {{ADMIN}}
+  {{PAGE_SCRIPT}}
 </body>
 </html>

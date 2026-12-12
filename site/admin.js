@@ -21,8 +21,10 @@ let gallery;
 const fields = [
   { key: "title", label: "Proje adı", limit: 100 },
   { key: "category", label: "Kategori", limit: 55 },
+  { key: "year", label: "Dönem (isteğe bağlı)", limit: 24, optional: true },
   { key: "description", label: "Proje yazısı", control: "textarea", limit: 2000 },
   { key: "imageUrl", label: "Görsel URL’si", type: "image", limit: 2048 },
+  { key: "hoverImageUrl", label: "İlk üç kart için ikinci görsel", type: "image", limit: 2048 },
   { key: "textUrl", label: "Metin URL’si", type: "url", limit: 2048 },
   { key: "url", label: "Proje sayfası bağlantısı", type: "url", limit: 2048 },
 ];
@@ -61,9 +63,9 @@ function showLogo(target, logo) {
 }
 
 function addReference(project = {}) {
-  const item = document.createElement("fieldset");
+  const item = document.createElement("details");
   item.className = "reference-fields";
-  const legend = document.createElement("legend");
+  const legend = document.createElement("summary");
   legend.textContent = project.title || "Yeni referans";
   item.append(legend);
   for (const field of fields) {
@@ -72,18 +74,18 @@ function addReference(project = {}) {
     const input = document.createElement(field.control ?? "input");
     input.name = field.key;
     input.maxLength = field.limit;
-    input.required = field.type !== "url" && field.type !== "image";
+    input.required = !field.optional && field.type !== "url" && field.type !== "image";
     if (field.type === "url") input.type = "url";
     if (field.type === "image") input.inputMode = "url";
     if (field.control === "textarea") input.rows = 3;
     input.value = project[field.key] ?? "";
     label.append(input);
     item.append(label);
-    if (field.key === "imageUrl") {
+    if (field.type === "image") {
       const chooseImage = document.createElement("button");
       chooseImage.type = "button";
       chooseImage.className = "admin-secondary media-picker";
-      chooseImage.textContent = "R2’den proje görseli seç";
+      chooseImage.textContent = field.key === "hoverImageUrl" ? "R2’den ikinci görseli seç" : "R2’den proje görseli seç";
       chooseImage.addEventListener("click", () => openMedia((image) => { input.value = image.url; }));
       item.append(chooseImage);
     }
@@ -100,6 +102,16 @@ function addReference(project = {}) {
   projectTitle.addEventListener("input", () => {
     legend.textContent = projectTitle.value.trim() || "Yeni referans";
   });
+  const promote = document.createElement("button");
+  promote.type = "button";
+  promote.className = "admin-secondary";
+  promote.textContent = "İlk sıraya taşı";
+  promote.addEventListener("click", () => {
+    editor.prepend(item);
+    legend.focus();
+    announce("Referans ilk sıraya taşındı. Yayımlamak için değişiklikleri kaydedin.");
+  });
+  item.append(promote);
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "admin-secondary";
@@ -294,9 +306,21 @@ document.querySelector("#logo-media").addEventListener("click", () => openMedia(
   draftLogo = image.url;
   showLogo(logoPreview, draftLogo);
 }));
-document.querySelector("#hero-media").addEventListener("click", () => openMedia((image) => {
-  document.querySelector('[data-section="HERO_IMAGE_URL"]').value = image.url;
-}));
+for (const picker of document.querySelectorAll("[data-pick-section]")) {
+  const input = sectionInputs.find((field) => field.dataset.section === picker.dataset.pickSection);
+  picker.addEventListener("click", () => openMedia((image) => { input.value = image.url; }));
+}
+
+function previewLogoSizes() {
+  for (const [key, cssProperty] of [["LOGO_DESKTOP_HEIGHT", "--logo-desktop"], ["LOGO_MOBILE_HEIGHT", "--logo-mobile"]]) {
+    const input = sectionInputs.find((field) => field.dataset.section === key);
+    if (input.value && input.validity.valid) logoPreview.style.setProperty(cssProperty, `${input.valueAsNumber}px`);
+  }
+}
+
+for (const input of sectionInputs.filter((field) => field.type === "number")) {
+  input.addEventListener("input", previewLogoSizes);
+}
 
 function fill(settings) {
   draftLogo = settings.logo;
@@ -308,11 +332,13 @@ function fill(settings) {
     if (input.type === "checkbox") input.checked = value === true;
     else input.value = value ?? "";
   }
+  previewLogoSizes();
 }
 
 function draft() {
   return {
     version: 1,
+    referenceCatalog: 1,
     logo: draftLogo,
     sections: Object.fromEntries(sectionInputs.map((input) => [input.dataset.section, input.type === "checkbox" ? input.checked : input.value.trim()])),
     references: [...editor.children].map((item) =>
@@ -382,23 +408,25 @@ document.querySelector("#logo-reset").addEventListener("click", () => {
   announce("Varsayılan logo seçildi.");
 });
 document.querySelector("#reference-add").addEventListener("click", () => {
-  if (editor.children.length >= 100) return announce("En fazla 100 referans ekleyebilirsiniz.", true);
-  addReference().querySelector("input").focus();
+  if (editor.children.length >= 150) return announce("En fazla 150 referans ekleyebilirsiniz.", true);
+  const item = addReference();
+  item.open = true;
+  item.querySelector("input").focus();
 });
 
 function isImport(data) {
-  if (!data || data.version !== 1 || !Array.isArray(data.references) || data.references.length > 100) return false;
+  if (!data || data.version !== 1 || !Array.isArray(data.references) || data.references.length > 150) return false;
   if (data.logo !== null && !isMediaPath(data.logo) && (typeof data.logo !== "string" || !data.logo.startsWith(imagePrefix) || data.logo.length > 600_000)) return false;
   if (data.sections !== undefined) {
     if (!data.sections || typeof data.sections !== "object" || Array.isArray(data.sections)) return false;
     if (sectionInputs.some((input) => {
       const value = data.sections[input.dataset.section];
       if (value === undefined) return false;
-      return input.type === "checkbox" ? typeof value !== "boolean" : typeof value !== "string" || value.length > input.maxLength;
+      return input.type === "checkbox" ? typeof value !== "boolean" : typeof value !== "string" || value.length > Number(input.dataset.max);
     })) return false;
   }
-  return data.references.every((project) => project && fields.every(({ key, type, limit }) =>
-    ((type === "url" || type === "image") && project[key] == null) || (typeof project[key] === "string" && project[key].length <= limit),
+  return data.references.every((project) => project && fields.every(({ key, type, limit, optional }) =>
+    ((optional || type === "url" || type === "image") && project[key] == null) || (typeof project[key] === "string" && project[key].length <= limit),
   ));
 }
 
@@ -433,8 +461,7 @@ document.querySelector("#json-export").addEventListener("click", () => {
 });
 
 form.addEventListener("invalid", (event) => {
-  const section = event.target.closest("details");
-  if (section) section.open = true;
+  for (let section = event.target.closest("details"); section; section = section.parentElement.closest("details")) section.open = true;
 }, true);
 
 form.addEventListener("submit", async (event) => {

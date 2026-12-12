@@ -2,25 +2,280 @@
   {
     "category": "Kamu",
     "title": "İstanbul Finans Merkezi",
-    "description": "T.C. Merkez Bankası yerleşkesi, İstanbul Finans Merkezi.",
-    "url": "https://semta.com.tr/istanbul-finans-merkezi-t-c-merkez-bankasi/"
+    "description": "Ataşehir’deki İstanbul Finans Merkezi’nde T.C. Merkez Bankası projesi.",
+    "url": "",
+    "year": "2022–2026",
+    "imageUrl": "/medya/istanbul-finans-merkezi.webp",
+    "hoverImageUrl": "/medya/ifm-detay.webp"
   },
   {
     "category": "Karma kullanım",
     "title": "Maslak 1453",
     "description": "İstanbul Maslak’ta konut ve ticari alanları bir araya getiren karma proje.",
-    "url": ""
+    "url": "",
+    "year": "2013–2015",
+    "imageUrl": "/medya/maslak-1453.webp",
+    "hoverImageUrl": "/medya/maslak-1453-detay.webp"
   },
   {
     "category": "Sanayi",
     "title": "Trios 2023",
     "description": "İkitelli’de 35 MVA kurulu güce sahip sanayi projesinin elektrik altyapısı ve projelendirmesi.",
+    "url": "",
+    "year": "2014–2015",
+    "imageUrl": "/medya/trios-2023.webp",
+    "hoverImageUrl": "/medya/trios-2023-detay.webp"
+  },
+  {
+    "year": "1972–1984",
+    "title": "Fabrika ve konutlar",
+    "category": "Karma kullanım",
+    "description": "Çeşitli fabrika ve konutların elektrik tesisatları.",
+    "url": ""
+  },
+  {
+    "year": "1984–1986",
+    "title": "Çorlu Havaalanı",
+    "category": "Ulaşım",
+    "description": "KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1985–1987",
+    "title": "Abdi İpekçi Spor Salonu",
+    "category": "Spor tesisi",
+    "description": "KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1986–1988",
+    "title": "Emlak Bankası Ataköy 9–10. Mahalle",
+    "category": "Konut",
+    "description": "540 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1988–1989",
+    "title": "Halkalı Toplu Konutları 1. Etap",
+    "category": "Konut",
+    "description": "858 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1988–1991",
+    "title": "Emlak Bankası Ataköy 7–8. Mahalle",
+    "category": "Konut",
+    "description": "1.500 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1991–1992",
+    "title": "Teletaş Konutları",
+    "category": "Konut",
+    "description": "200 konut. SUTEK.",
+    "url": ""
+  },
+  {
+    "year": "1991–1994",
+    "title": "Emlak Bankası Ataşehir 59, 60, 68 ve 70. Adalar",
+    "category": "Konut",
+    "description": "550 konut. ELTES, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1994–1996",
+    "title": "Emlak Bankası Ataşehir 63. Ada",
+    "category": "Konut",
+    "description": "350 konut. ELTES, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1993–1996",
+    "title": "Emlak Bankası İzmir Gaziemir",
+    "category": "Konut",
+    "description": "950 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1996",
+    "title": "Emlak Bankası Bölge Hizmet Binası",
+    "category": "Hizmet binası",
+    "description": "Emlak Bankası bölge hizmet binası projesi.",
+    "url": ""
+  },
+  {
+    "year": "1996–1997",
+    "title": "Bostancı yol şantiyesi ve Deniz Otobüsleri İskelesi",
+    "category": "Ulaşım",
+    "description": "KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1996–1997",
+    "title": "Acıbadem Apart Oteli",
+    "category": "Otel",
+    "description": "KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1997–1998",
+    "title": "Arnavutköy–Büyükdere yol şantiyesi",
+    "category": "Ulaşım",
+    "description": "Kazıklı yol şantiyesi. KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1996–1998",
+    "title": "The Marmara Oteli",
+    "category": "Otel",
+    "description": "Tüm odaların yenilenmesi. KISKA.",
+    "url": ""
+  },
+  {
+    "year": "1996–1999",
+    "title": "Emlak Bankası Çerkezköy",
+    "category": "Konut",
+    "description": "725 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1997–2000",
+    "title": "Emlak Bankası Ataşehir 36. Ada",
+    "category": "Karma kullanım",
+    "description": "450 konut ve 200 iş yeri. ELTES, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1998–2000",
+    "title": "İTÜ Ayazağa Kampüsü",
+    "category": "Eğitim",
+    "description": "Onarım ve yurt binaları. SUTEK.",
+    "url": ""
+  },
+  {
+    "year": "1999–2000",
+    "title": "İstanbul Üniversitesi Cerrahpaşa Kız Öğrenci Yurdu",
+    "category": "Eğitim",
+    "description": "Cerrahpaşa kampüsündeki öğrenci yurdu. SUTEK.",
+    "url": ""
+  },
+  {
+    "year": "1999–2000",
+    "title": "Ankara Eryaman Toplu Konutları 5. Etap",
+    "category": "Konut",
+    "description": "650 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "1999–2000",
+    "title": "Ankara Ümitköy Park Sitesi",
+    "category": "Konut",
+    "description": "100 konut. SUTEK, tünel kalıp.",
+    "url": ""
+  },
+  {
+    "year": "2007",
+    "title": "Bodrum Bargylia Villaları",
+    "category": "Konut",
+    "description": "200 villanın elektrik altyapısı. Regnum.",
+    "url": ""
+  },
+  {
+    "year": "2008",
+    "title": "Elitkent Konutları",
+    "category": "Konut",
+    "description": "800 dairenin elektrik altyapısı. Regnum.",
+    "url": ""
+  },
+  {
+    "year": "2008",
+    "title": "Regnum Astrum Towers",
+    "category": "Konut",
+    "description": "600 konutun tünel kalıp elektrik işleri. K Yapı Gayrimenkul.",
     "url": ""
   },
   {
     "category": "Konut",
     "title": "Solarkent",
     "description": "Aydınlı’daki 866 dairelik konut projesinin tünel kalıp elektrik işleri.",
+    "url": "",
+    "year": "2010"
+  },
+  {
+    "year": "2011–2013",
+    "title": "Ataşehir Belediyesi Yeni Binası",
+    "category": "Kamu",
+    "description": "Kuvvetli ve zayıf akım işleri. K Yapı Gayrimenkul.",
+    "url": ""
+  },
+  {
+    "year": "2011–2013",
+    "title": "Halkbank Ataşehir Finans Merkezi",
+    "category": "Finans",
+    "description": "Kuvvetli ve zayıf akım işleri. Halkbank.",
+    "url": ""
+  },
+  {
+    "year": "2013–2014",
+    "title": "Cengiz Holding Ataşehir Plaza ve EC Çamlıca Villa",
+    "category": "Karma kullanım",
+    "description": "Cengiz Holding’in Ataşehir ve Çamlıca projeleri.",
+    "url": ""
+  },
+  {
+    "year": "2014–2015",
+    "title": "Caddebostan Sunsetpark",
+    "category": "Konut",
+    "description": "Bağdat Caddesi projesi. Akfen–Kentpark Yapı.",
+    "url": ""
+  },
+  {
+    "year": "2016–2017",
+    "title": "Taksim Demirören AVM",
+    "category": "Ticaret",
+    "description": "Yenileme projesi.",
+    "url": ""
+  },
+  {
+    "year": "2017–2018",
+    "title": "İstanbul 3. Havalimanı",
+    "category": "Ulaşım",
+    "description": "Havalimanı projesi.",
+    "url": ""
+  },
+  {
+    "year": "2018–2019",
+    "title": "Yılmaz Kimya Lojistik Merkezi",
+    "category": "Lojistik",
+    "description": "Lojistik merkezi projesi.",
+    "url": ""
+  },
+  {
+    "year": "2019–2020",
+    "title": "Arvato Bertelsmann Gebze Lojistik Merkezi",
+    "category": "Lojistik",
+    "description": "Gebze lojistik merkezi projesi.",
+    "url": ""
+  },
+  {
+    "year": "2020–2021",
+    "title": "Atlas Ship Supply Genel Merkezi",
+    "category": "Hizmet binası",
+    "description": "Genel merkez projesi.",
+    "url": ""
+  },
+  {
+    "year": "2021–2022",
+    "title": "İstanbul Smile Center",
+    "category": "Sağlık",
+    "description": "Sağlık merkezi projesi.",
+    "url": ""
+  },
+  {
+    "year": "2021–2022",
+    "title": "Novotel Gürcistan",
+    "category": "Otel",
+    "description": "Gürcistan otel projesi.",
     "url": ""
   }
 ]
